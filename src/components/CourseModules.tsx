@@ -19,6 +19,7 @@ import {
   Bug, 
   Trophy 
 } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const courseModules = [
   {
@@ -238,10 +239,13 @@ export const CourseModules = () => {
                 </p>
                 
                 <div className="mt-4 pt-4 border-t border-white/10">
-                  <button className="text-cyan-400 hover:text-cyan-300 text-sm font-medium flex items-center space-x-1 group">
+                  <Link 
+                    to={`/module/${module.id}`}
+                    className="text-cyan-400 hover:text-cyan-300 text-sm font-medium flex items-center space-x-1 group"
+                  >
                     <span>View Module</span>
                     <span className="transition-transform group-hover:translate-x-1">→</span>
-                  </button>
+                  </Link>
                 </div>
               </div>
             );
