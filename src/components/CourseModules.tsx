@@ -1,4 +1,3 @@
-
 import { 
   BookOpen, 
   Zap, 
@@ -7,12 +6,12 @@ import {
   Shield, 
   Github, 
   Code, 
-  Cursor, 
+  MousePointer, 
   Wand2, 
   Figma, 
   FileText, 
   Network, 
-  Tool, 
+  Wrench, 
   Search, 
   Bot, 
   Workflow, 
@@ -82,7 +81,7 @@ const courseModules = [
     id: 8,
     title: "Cursor IDE Quick-Start",
     description: "AI-assisted navigation, inline chat, context windows for large codebases",
-    icon: Cursor,
+    icon: MousePointer,
     color: "from-teal-500 to-cyan-500",
     difficulty: "Beginner"
   },
@@ -122,7 +121,7 @@ const courseModules = [
     id: 13,
     title: "Building Your First MCP Tool",
     description: "Component builder/changelog generator with @modelcontextprotocol/sdk",
-    icon: Tool,
+    icon: Wrench,
     color: "from-orange-500 to-red-500",
     difficulty: "Advanced"
   },
