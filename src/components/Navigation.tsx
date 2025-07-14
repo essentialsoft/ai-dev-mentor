@@ -16,6 +16,10 @@ export const Navigation = () => {
               <BookOpen className="h-4 w-4" />
               <span>Courses</span>
             </a>
+            <a href="/learning-path" className="text-gray-300 hover:text-cyan-400 transition-colors flex items-center space-x-2">
+              <Users className="h-4 w-4" />
+              <span>Learning Path</span>
+            </a>
             <a href="#about" className="text-gray-300 hover:text-cyan-400 transition-colors flex items-center space-x-2">
               <Users className="h-4 w-4" />
               <span>About</span>
