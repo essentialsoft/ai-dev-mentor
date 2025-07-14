@@ -175,12 +175,17 @@ const LearningPath = () => {
                   style={{ left: `${area.position.x}%`, top: `${area.position.y}%` }}
                 >
                   {/* Central Node */}
-                  <div className={`bg-gradient-to-r ${area.color} p-6 rounded-full shadow-lg group-hover:scale-110 transition-all duration-300`}>
+                  <div className={`bg-gradient-to-r ${area.color} p-6 rounded-full shadow-lg group-hover:scale-110 transition-all duration-300 z-20`}>
                     <IconComponent className="h-8 w-8 text-white" />
                   </div>
                   
                   {/* Floating Card on Hover */}
-                  <div className="absolute z-10 w-80 bg-black/90 backdrop-blur-sm border border-white/20 rounded-xl p-4 opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto top-full mt-4 left-1/2 transform -translate-x-1/2">
+                  <div className={`absolute w-80 bg-black/95 backdrop-blur-sm border border-white/20 rounded-xl p-4 opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto shadow-2xl ${
+                    area.position.y < 40 ? 'top-full mt-4' : 'bottom-full mb-4'
+                  } ${
+                    area.position.x < 30 ? 'left-0' : area.position.x > 70 ? 'right-0' : 'left-1/2 transform -translate-x-1/2'
+                  }`}
+                  style={{ zIndex: 50 + area.id }}>
                     <h3 className="text-white font-bold mb-2 flex items-center gap-2">
                       <IconComponent className="h-5 w-5" />
                       {area.title}
