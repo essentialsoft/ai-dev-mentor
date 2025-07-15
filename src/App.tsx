@@ -9,6 +9,7 @@ import { ProtectedRoute } from "@/components/ProtectedRoute";
 import Index from "./pages/Index";
 import ModuleDetail from "./pages/ModuleDetail";
 import LearningPath from "./pages/LearningPath";
+import About from "./pages/About";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
 
@@ -24,6 +25,7 @@ const App = () => (
           <Routes>
             <Route path="/login" element={<Login />} />
             <Route path="/" element={<Index />} />
+            <Route path="/about" element={<About />} />
             <Route path="/learning-path" element={<LearningPath />} />
             <Route 
               path="/module/:id" 

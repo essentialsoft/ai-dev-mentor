@@ -38,10 +38,10 @@ export const Navigation = () => {
               <Users className="h-4 w-4" />
               <span>Learning Path</span>
             </Link>
-            <a href="#about" className="text-muted-foreground hover:text-primary transition-colors flex items-center space-x-2">
+            <Link to="/about" className="text-muted-foreground hover:text-primary transition-colors flex items-center space-x-2">
               <Users className="h-4 w-4" />
               <span>About</span>
-            </a>
+            </Link>
             
             {user ? (
               <DropdownMenu>
