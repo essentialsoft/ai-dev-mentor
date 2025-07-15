@@ -127,22 +127,22 @@ const LearningPath = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+    <div className="min-h-screen bg-background">
       <Navigation />
       
       <div className="pt-24 pb-16">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <h1 className="text-5xl font-bold text-white mb-6">
+            <h1 className="text-5xl font-bold text-foreground mb-6">
               AI Development Knowledge Map
             </h1>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
               Interactive knowledge map connecting our course modules with curated learning resources
             </p>
           </div>
 
           {/* Mind Map Visualization */}
-          <div className="relative bg-black/20 backdrop-blur-sm rounded-3xl p-8 mb-16 min-h-[600px] overflow-hidden">
+          <div className="relative bg-muted/20 rounded-3xl p-8 mb-16 min-h-[600px] overflow-hidden border border-border">
             {/* Connection Lines */}
             <svg className="absolute inset-0 w-full h-full pointer-events-none">
               {connections.map((conn, index) => {
@@ -157,7 +157,7 @@ const LearningPath = () => {
                     y1={`${from.position.y}%`}
                     x2={`${to.position.x}%`}
                     y2={`${to.position.y}%`}
-                    stroke="rgba(34, 211, 238, 0.3)"
+                    stroke="hsl(var(--primary))"
                     strokeWidth="2"
                     strokeDasharray="5,5"
                   />
@@ -175,31 +175,31 @@ const LearningPath = () => {
                   style={{ left: `${area.position.x}%`, top: `${area.position.y}%` }}
                 >
                   {/* Central Node */}
-                  <div className={`bg-gradient-to-r ${area.color} p-6 rounded-full shadow-lg group-hover:scale-110 transition-all duration-300 z-20`}>
-                    <IconComponent className="h-8 w-8 text-white" />
+                  <div className="bg-primary p-6 rounded-full shadow-lg group-hover:scale-110 transition-all duration-300 z-20">
+                    <IconComponent className="h-8 w-8 text-primary-foreground" />
                   </div>
                   
                   {/* Floating Card on Hover */}
-                  <div className={`absolute w-80 bg-black/95 backdrop-blur-sm border border-white/20 rounded-xl p-4 opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto shadow-2xl ${
+                  <div className={`absolute w-80 bg-card border border-border rounded-xl p-4 opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto shadow-lg ${
                     area.position.y < 40 ? 'top-full mt-4' : 'bottom-full mb-4'
                   } ${
                     area.position.x < 30 ? 'left-0' : area.position.x > 70 ? 'right-0' : 'left-1/2 transform -translate-x-1/2'
                   }`}
                   style={{ zIndex: 50 + area.id }}>
-                    <h3 className="text-white font-bold mb-2 flex items-center gap-2">
+                    <h3 className="text-card-foreground font-bold mb-2 flex items-center gap-2">
                       <IconComponent className="h-5 w-5" />
                       {area.title}
                     </h3>
                     
                     {/* Course Modules */}
                     <div className="mb-3">
-                      <p className="text-xs text-gray-400 mb-1">Related Modules:</p>
+                      <p className="text-xs text-muted-foreground mb-1">Related Modules:</p>
                       <div className="flex gap-1 flex-wrap">
                         {area.courseModules.map(moduleId => (
                           <Link
                             key={moduleId}
                             to={`/module/${moduleId}`}
-                            className="text-xs bg-cyan-500/20 text-cyan-300 px-2 py-1 rounded border border-cyan-500/30 hover:bg-cyan-500/30 transition-colors"
+                            className="text-xs bg-primary/10 text-primary px-2 py-1 rounded border border-primary/20 hover:bg-primary/20 transition-colors"
                           >
                             M{moduleId}
                           </Link>
@@ -211,10 +211,10 @@ const LearningPath = () => {
                     <div className="space-y-2 text-xs">
                       {area.resources.udemy && (
                         <div>
-                          <span className="text-orange-400 flex items-center gap-1">
+                          <span className="text-orange-600 flex items-center gap-1">
                             <BookOpen className="h-3 w-3" /> Udemy
                           </span>
-                          <ul className="text-gray-300 ml-4 space-y-1">
+                          <ul className="text-muted-foreground ml-4 space-y-1">
                             {area.resources.udemy.slice(0, 2).map((resource, idx) => (
                               <li key={idx} className="text-xs">• {resource}</li>
                             ))}
@@ -224,13 +224,13 @@ const LearningPath = () => {
                       
                       {area.resources.github && (
                         <div>
-                          <span className="text-purple-400 flex items-center gap-1">
+                          <span className="text-purple-600 flex items-center gap-1">
                             <Github className="h-3 w-3" /> GitHub
                           </span>
-                          <ul className="text-gray-300 ml-4 space-y-1">
+                          <ul className="text-muted-foreground ml-4 space-y-1">
                             {area.resources.github.slice(0, 2).map((resource, idx) => (
                               <li key={idx} className="text-xs">
-                                <a href={resource.url} target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:text-cyan-300 transition-colors">
+                                <a href={resource.url} target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/80 transition-colors">
                                   • {resource.name}
                                 </a>
                               </li>
@@ -243,7 +243,7 @@ const LearningPath = () => {
                   
                   {/* Area Label */}
                   <div className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2 whitespace-nowrap">
-                    <span className="text-white text-sm font-medium bg-black/50 px-2 py-1 rounded backdrop-blur">
+                    <span className="text-foreground text-sm font-medium bg-background/90 px-2 py-1 rounded border border-border">
                       {area.title}
                     </span>
                   </div>
@@ -253,11 +253,11 @@ const LearningPath = () => {
 
             {/* Central Hub */}
             <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-              <div className="bg-gradient-to-r from-cyan-500 to-blue-500 p-8 rounded-full shadow-2xl">
-                <Trophy className="h-12 w-12 text-white" />
+              <div className="bg-primary p-8 rounded-full shadow-lg">
+                <Trophy className="h-12 w-12 text-primary-foreground" />
               </div>
               <div className="absolute top-full mt-4 left-1/2 transform -translate-x-1/2 whitespace-nowrap">
-                <span className="text-white text-lg font-bold bg-black/50 px-4 py-2 rounded backdrop-blur">
+                <span className="text-foreground text-lg font-bold bg-background/90 px-4 py-2 rounded border border-border">
                   AI Mastery
                 </span>
               </div>
@@ -266,32 +266,32 @@ const LearningPath = () => {
 
           {/* Quick Actions */}
           <div className="grid md:grid-cols-3 gap-6">
-            <Card className="bg-black/40 border-white/10 backdrop-blur-sm hover:bg-black/50 transition-all">
+            <Card className="bg-card border-border hover:shadow-lg transition-all">
               <CardContent className="p-6 text-center">
-                <BookOpen className="h-12 w-12 text-cyan-400 mx-auto mb-4" />
-                <h3 className="text-white font-bold mb-2">Start Learning</h3>
-                <p className="text-gray-400 text-sm mb-4">Begin with our foundational modules</p>
-                <Link to="/" className="text-cyan-400 hover:text-cyan-300 text-sm font-medium">
+                <BookOpen className="h-12 w-12 text-primary mx-auto mb-4" />
+                <h3 className="text-card-foreground font-bold mb-2">Start Learning</h3>
+                <p className="text-muted-foreground text-sm mb-4">Begin with our foundational modules</p>
+                <Link to="/" className="text-primary hover:text-primary/80 text-sm font-medium">
                   View All Modules →
                 </Link>
               </CardContent>
             </Card>
 
-            <Card className="bg-black/40 border-white/10 backdrop-blur-sm hover:bg-black/50 transition-all">
+            <Card className="bg-card border-border hover:shadow-lg transition-all">
               <CardContent className="p-6 text-center">
-                <Github className="h-12 w-12 text-purple-400 mx-auto mb-4" />
-                <h3 className="text-white font-bold mb-2">Practice Projects</h3>
-                <p className="text-gray-400 text-sm mb-4">Hands-on coding with AI tools</p>
-                <span className="text-purple-400 text-sm font-medium">Coming Soon</span>
+                <Github className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                <h3 className="text-card-foreground font-bold mb-2">Practice Projects</h3>
+                <p className="text-muted-foreground text-sm mb-4">Hands-on coding with AI tools</p>
+                <span className="text-muted-foreground text-sm font-medium">Coming Soon</span>
               </CardContent>
             </Card>
 
-            <Card className="bg-black/40 border-white/10 backdrop-blur-sm hover:bg-black/50 transition-all">
+            <Card className="bg-card border-border hover:shadow-lg transition-all">
               <CardContent className="p-6 text-center">
-                <Trophy className="h-12 w-12 text-yellow-400 mx-auto mb-4" />
-                <h3 className="text-white font-bold mb-2">Certification</h3>
-                <p className="text-gray-400 text-sm mb-4">Earn your AI development certificate</p>
-                <span className="text-yellow-400 text-sm font-medium">Coming Soon</span>
+                <Trophy className="h-12 w-12 text-primary mx-auto mb-4" />
+                <h3 className="text-card-foreground font-bold mb-2">Certification</h3>
+                <p className="text-muted-foreground text-sm mb-4">Earn your AI development certificate</p>
+                <span className="text-muted-foreground text-sm font-medium">Coming Soon</span>
               </CardContent>
             </Card>
           </div>

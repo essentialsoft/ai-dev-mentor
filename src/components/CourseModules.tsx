@@ -186,23 +186,23 @@ const courseModules = [
 
 const getDifficultyColor = (difficulty: string) => {
   switch (difficulty) {
-    case "Beginner": return "bg-green-500/20 text-green-300 border-green-500/30";
-    case "Intermediate": return "bg-yellow-500/20 text-yellow-300 border-yellow-500/30";
-    case "Advanced": return "bg-orange-500/20 text-orange-300 border-orange-500/30";
-    case "Expert": return "bg-red-500/20 text-red-300 border-red-500/30";
-    default: return "bg-gray-500/20 text-gray-300 border-gray-500/30";
+    case "Beginner": return "bg-emerald-50 text-emerald-700 border-emerald-200";
+    case "Intermediate": return "bg-amber-50 text-amber-700 border-amber-200";
+    case "Advanced": return "bg-orange-50 text-orange-700 border-orange-200";
+    case "Expert": return "bg-red-50 text-red-700 border-red-200";
+    default: return "bg-gray-50 text-gray-700 border-gray-200";
   }
 };
 
 export const CourseModules = () => {
   return (
-    <section id="courses" className="py-20 px-6">
+    <section id="courses" className="py-20 px-6 bg-muted/30">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
             Complete Training Curriculum
           </h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             20 comprehensive modules taking you from GenAI fundamentals to expert-level 
             automation and integration in your development workflow.
           </p>
@@ -214,15 +214,15 @@ export const CourseModules = () => {
             return (
               <div
                 key={module.id}
-                className="group relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 hover:bg-white/10 transition-all duration-300 hover:scale-105 hover:border-white/20"
+                className="group relative bg-card border border-border rounded-xl p-6 hover:shadow-lg transition-all duration-300 hover:shadow-primary/10"
               >
                 <div className="flex items-start space-x-4 mb-4">
-                  <div className={`bg-gradient-to-r ${module.color} p-3 rounded-lg`}>
-                    <IconComponent className="h-6 w-6 text-white" />
+                  <div className="bg-primary/10 p-3 rounded-lg">
+                    <IconComponent className="h-6 w-6 text-primary" />
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm text-gray-400 font-mono">Module {module.id}</span>
+                      <span className="text-sm text-muted-foreground font-mono">Module {module.id}</span>
                       <span className={`px-2 py-1 rounded-full text-xs font-medium border ${getDifficultyColor(module.difficulty)}`}>
                         {module.difficulty}
                       </span>
@@ -230,18 +230,18 @@ export const CourseModules = () => {
                   </div>
                 </div>
                 
-                <h3 className="text-lg font-semibold text-white mb-3 group-hover:text-cyan-300 transition-colors">
+                <h3 className="text-lg font-semibold text-card-foreground mb-3 group-hover:text-primary transition-colors">
                   {module.title}
                 </h3>
                 
-                <p className="text-gray-400 text-sm leading-relaxed">
+                <p className="text-muted-foreground text-sm leading-relaxed">
                   {module.description}
                 </p>
                 
-                <div className="mt-4 pt-4 border-t border-white/10">
+                <div className="mt-4 pt-4 border-t border-border">
                   <Link 
                     to={`/module/${module.id}`}
-                    className="text-cyan-400 hover:text-cyan-300 text-sm font-medium flex items-center space-x-1 group"
+                    className="text-primary hover:text-primary/80 text-sm font-medium flex items-center space-x-1 group"
                   >
                     <span>View Module</span>
                     <span className="transition-transform group-hover:translate-x-1">→</span>
@@ -253,7 +253,7 @@ export const CourseModules = () => {
         </div>
         
         <div className="text-center mt-12">
-          <button className="bg-gradient-to-r from-cyan-500 to-blue-500 text-white px-8 py-4 rounded-lg hover:from-cyan-600 hover:to-blue-600 transition-all duration-300 transform hover:scale-105 font-semibold">
+          <button className="bg-primary text-primary-foreground px-8 py-4 rounded-lg hover:bg-primary/90 transition-colors font-semibold">
             Start Your GenAI Journey
           </button>
         </div>
