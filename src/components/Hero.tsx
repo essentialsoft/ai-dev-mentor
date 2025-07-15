@@ -38,28 +38,28 @@ export const Hero = () => {
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-          <div className="flex flex-col items-center space-y-3">
-            <div className="bg-gradient-to-r from-green-500/20 to-emerald-500/20 p-4 rounded-full border border-green-500/30">
-              <Code2 className="h-8 w-8 text-green-400" />
+          <div className="flex flex-col items-center space-y-3 p-6 bg-white/5 rounded-lg border border-white/10 hover:bg-white/10 transition-colors">
+            <div className="p-3 bg-muted rounded-lg">
+              <Code2 className="h-6 w-6 text-foreground" />
             </div>
             <h3 className="text-lg font-semibold text-white">Hands-On Coding</h3>
-            <p className="text-gray-400 text-center">Build real projects with GitHub Copilot, Cursor IDE, and more</p>
+            <p className="text-gray-400 text-center text-sm">Build real projects with GitHub Copilot, Cursor IDE, and more</p>
           </div>
           
-          <div className="flex flex-col items-center space-y-3">
-            <div className="bg-gradient-to-r from-purple-500/20 to-pink-500/20 p-4 rounded-full border border-purple-500/30">
-              <Brain className="h-8 w-8 text-purple-400" />
+          <div className="flex flex-col items-center space-y-3 p-6 bg-white/5 rounded-lg border border-white/10 hover:bg-white/10 transition-colors">
+            <div className="p-3 bg-muted rounded-lg">
+              <Brain className="h-6 w-6 text-foreground" />
             </div>
             <h3 className="text-lg font-semibold text-white">Advanced Techniques</h3>
-            <p className="text-gray-400 text-center">Master RAG, agents, prompt engineering, and model fine-tuning</p>
+            <p className="text-gray-400 text-center text-sm">Master RAG, agents, prompt engineering, and model fine-tuning</p>
           </div>
           
-          <div className="flex flex-col items-center space-y-3">
-            <div className="bg-gradient-to-r from-cyan-500/20 to-blue-500/20 p-4 rounded-full border border-cyan-500/30">
-              <Sparkles className="h-8 w-8 text-cyan-400" />
+          <div className="flex flex-col items-center space-y-3 p-6 bg-white/5 rounded-lg border border-white/10 hover:bg-white/10 transition-colors">
+            <div className="p-3 bg-muted rounded-lg">
+              <Sparkles className="h-6 w-6 text-foreground" />
             </div>
             <h3 className="text-lg font-semibold text-white">Complete SDLC</h3>
-            <p className="text-gray-400 text-center">End-to-end AI integration in your development workflow</p>
+            <p className="text-gray-400 text-center text-sm">End-to-end AI integration in your development workflow</p>
           </div>
         </div>
       </div>
