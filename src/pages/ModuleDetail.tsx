@@ -9,13 +9,13 @@ const ModuleDetail = () => {
   const moduleId = parseInt(id || "1");
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+    <div className="min-h-screen bg-background">
       <Navigation />
       <div className="pt-20 px-6">
         <div className="max-w-4xl mx-auto">
           <Link 
             to="/"
-            className="inline-flex items-center space-x-2 text-cyan-400 hover:text-cyan-300 transition-colors mb-8"
+            className="inline-flex items-center space-x-2 text-primary hover:text-primary/80 transition-colors mb-8"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Back to Courses</span>
