@@ -1,9 +1,9 @@
+import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { LoginForm } from '@/components/LoginForm';
 import { Navigation } from '@/components/Navigation';
 import { Code } from 'lucide-react';
-import { useEffect } from 'react';
 
 const Login = () => {
   const navigate = useNavigate();
