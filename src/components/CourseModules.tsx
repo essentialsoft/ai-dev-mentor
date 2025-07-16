@@ -17,7 +17,8 @@ import {
   Workflow, 
   Cpu, 
   Bug, 
-  Trophy 
+  Trophy,
+  Zap as ZapIcon
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -159,6 +160,14 @@ const courseModules = [
     description: "Find bugs, anti-patterns; fuzz, unit, integration & E2E tests",
     icon: Bug,
     color: "from-red-500 to-orange-500",
+    difficulty: "Advanced"
+  },
+  {
+    id: 21,
+    title: "AI Agents and Platform",
+    description: "Build intelligent agents with platform integration, multi-agent orchestration, and autonomous task execution",
+    icon: ZapIcon,
+    color: "from-purple-500 to-blue-500",
     difficulty: "Advanced"
   },
   // Expert modules
