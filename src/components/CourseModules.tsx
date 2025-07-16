@@ -243,13 +243,19 @@ export const CourseModules = () => {
                 </p>
                 
                 <div className="mt-4 pt-4 border-t border-border">
-                  <Link 
-                    to={`/module/${module.id}`}
-                    className="text-primary hover:text-primary/80 text-sm font-medium flex items-center space-x-1 group"
-                  >
-                    <span>View Module</span>
-                    <span className="transition-transform group-hover:translate-x-1">→</span>
-                  </Link>
+                  {module.difficulty === "Intermediate" ? (
+                    <span className="text-muted-foreground text-sm font-medium">
+                      Coming Soon
+                    </span>
+                  ) : (
+                    <Link 
+                      to={`/module/${module.id}`}
+                      className="text-primary hover:text-primary/80 text-sm font-medium flex items-center space-x-1 group"
+                    >
+                      <span>View Module</span>
+                      <span className="transition-transform group-hover:translate-x-1">→</span>
+                    </Link>
+                  )}
                 </div>
               </div>
             );
