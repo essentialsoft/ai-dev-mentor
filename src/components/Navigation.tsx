@@ -1,5 +1,5 @@
 
-import { Code, BookOpen, Users, LogOut, User } from "lucide-react";
+import { Code, BookOpen, Users, LogOut, User, GraduationCap } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -37,6 +37,10 @@ export const Navigation = () => {
             <Link to="/learning-path" className="text-muted-foreground hover:text-primary transition-colors flex items-center space-x-2">
               <Users className="h-4 w-4" />
               <span>Learning Path</span>
+            </Link>
+            <Link to="/training-resources" className="text-muted-foreground hover:text-primary transition-colors flex items-center space-x-2">
+              <GraduationCap className="h-4 w-4" />
+              <span>Training Resources</span>
             </Link>
             <Link to="/about" className="text-muted-foreground hover:text-primary transition-colors flex items-center space-x-2">
               <Users className="h-4 w-4" />

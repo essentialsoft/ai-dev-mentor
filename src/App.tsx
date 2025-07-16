@@ -10,6 +10,7 @@ import Index from "./pages/Index";
 import ModuleDetail from "./pages/ModuleDetail";
 import LearningPath from "./pages/LearningPath";
 import About from "./pages/About";
+import TrainingResources from "./pages/TrainingResources";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
 
@@ -26,6 +27,7 @@ const App = () => (
             <Route path="/login" element={<Login />} />
             <Route path="/" element={<Index />} />
             <Route path="/about" element={<About />} />
+            <Route path="/training-resources" element={<TrainingResources />} />
             <Route path="/learning-path" element={<LearningPath />} />
             <Route 
               path="/module/:id" 
