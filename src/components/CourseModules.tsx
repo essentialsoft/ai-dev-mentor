@@ -22,6 +22,7 @@ import {
 import { Link } from "react-router-dom";
 
 const courseModules = [
+  // Beginner modules
   {
     id: 1,
     title: "Generative AI Fundamentals for Developers",
@@ -38,6 +39,23 @@ const courseModules = [
     color: "from-purple-500 to-pink-500",
     difficulty: "Beginner"
   },
+  {
+    id: 6,
+    title: "GitHub Copilot Essentials",
+    description: "Integrate Copilot across full-stack projects; accept/edit/reject best-practices",
+    icon: Github,
+    color: "from-gray-500 to-slate-500",
+    difficulty: "Beginner"
+  },
+  {
+    id: 8,
+    title: "Cursor IDE Quick-Start",
+    description: "AI-assisted navigation, inline chat, context windows for large codebases",
+    icon: MousePointer,
+    color: "from-teal-500 to-cyan-500",
+    difficulty: "Beginner"
+  },
+  // Intermediate modules
   {
     id: 3,
     title: "Core Prompt-Engineering Patterns",
@@ -63,38 +81,6 @@ const courseModules = [
     difficulty: "Intermediate"
   },
   {
-    id: 6,
-    title: "GitHub Copilot Essentials",
-    description: "Integrate Copilot across full-stack projects; accept/edit/reject best-practices",
-    icon: Github,
-    color: "from-gray-500 to-slate-500",
-    difficulty: "Beginner"
-  },
-  {
-    id: 7,
-    title: "Deep-Dive: Copilot Power-User Workflows",
-    description: "Pair programming, multi-file generation, refactor & test scaffolding",
-    icon: Code,
-    color: "from-indigo-500 to-purple-500",
-    difficulty: "Advanced"
-  },
-  {
-    id: 8,
-    title: "Cursor IDE Quick-Start",
-    description: "AI-assisted navigation, inline chat, context windows for large codebases",
-    icon: MousePointer,
-    color: "from-teal-500 to-cyan-500",
-    difficulty: "Beginner"
-  },
-  {
-    id: 9,
-    title: "Cursor Advanced Automation",
-    description: "Refactoring scripts, custom commands, expert prompt packs",
-    icon: Wand2,
-    color: "from-violet-500 to-purple-500",
-    difficulty: "Advanced"
-  },
-  {
     id: 10,
     title: "Lovable Design-to-Code Automation",
     description: "Extract Figma tokens and generate component specs & stories",
@@ -109,6 +95,23 @@ const courseModules = [
     icon: FileText,
     color: "from-blue-500 to-indigo-500",
     difficulty: "Intermediate"
+  },
+  // Advanced modules
+  {
+    id: 7,
+    title: "Deep-Dive: Copilot Power-User Workflows",
+    description: "Pair programming, multi-file generation, refactor & test scaffolding",
+    icon: Code,
+    color: "from-indigo-500 to-purple-500",
+    difficulty: "Advanced"
+  },
+  {
+    id: 9,
+    title: "Cursor Advanced Automation",
+    description: "Refactoring scripts, custom commands, expert prompt packs",
+    icon: Wand2,
+    color: "from-violet-500 to-purple-500",
+    difficulty: "Advanced"
   },
   {
     id: 12,
@@ -143,22 +146,6 @@ const courseModules = [
     difficulty: "Advanced"
   },
   {
-    id: 16,
-    title: "Autonomous Agents & Task Planners",
-    description: "AutoGen, CrewAI, DSPy; decompose PRDs into dev tasks",
-    icon: Bot,
-    color: "from-purple-500 to-indigo-500",
-    difficulty: "Expert"
-  },
-  {
-    id: 17,
-    title: "Agent Orchestration in n8n & MCP",
-    description: "Multi-step workflows: generate component → write tests → draft docs",
-    icon: Workflow,
-    color: "from-teal-500 to-green-500",
-    difficulty: "Expert"
-  },
-  {
     id: 18,
     title: "Small & Multimodal Models in Practice",
     description: "Phi-3, Gemma, Mistral, image/code/voice inputs, on-device assistants",
@@ -173,6 +160,23 @@ const courseModules = [
     icon: Bug,
     color: "from-red-500 to-orange-500",
     difficulty: "Advanced"
+  },
+  // Expert modules
+  {
+    id: 16,
+    title: "Autonomous Agents & Task Planners",
+    description: "AutoGen, CrewAI, DSPy; decompose PRDs into dev tasks",
+    icon: Bot,
+    color: "from-purple-500 to-indigo-500",
+    difficulty: "Expert"
+  },
+  {
+    id: 17,
+    title: "Agent Orchestration in n8n & MCP",
+    description: "Multi-step workflows: generate component → write tests → draft docs",
+    icon: Workflow,
+    color: "from-teal-500 to-green-500",
+    difficulty: "Expert"
   },
   {
     id: 20,
