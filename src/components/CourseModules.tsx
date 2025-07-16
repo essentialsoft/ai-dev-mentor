@@ -252,7 +252,7 @@ export const CourseModules = () => {
                 </p>
                 
                 <div className="mt-4 pt-4 border-t border-border">
-                  {module.difficulty === "Intermediate" ? (
+                  {module.difficulty === "Intermediate" || module.difficulty === "Advanced" ? (
                     <span className="text-muted-foreground text-sm font-medium">
                       Coming Soon
                     </span>
