@@ -1,5 +1,5 @@
-
 import { ArrowRight, Sparkles, Code2, Brain } from "lucide-react";
+import { TypeAnimation } from "react-type-animation";
 
 export const Hero = () => {
   return (
@@ -18,7 +18,26 @@ export const Hero = () => {
             Generative AI
           </span>
           <br />
-          for Developers
+          for{" "}
+          <TypeAnimation
+            sequence={[
+              "Software Development",
+              3000,
+              "Software Testing",
+              3000,
+              "DevOps",
+              3000,
+              "Project Management",
+              3000,
+              "System Architecture",
+              3000,
+              "Cloud Engineering",
+              3000,
+            ]}
+            speed={50}
+            repeat={Infinity}
+            className="text-primary"
+          />
         </h1>
         
         <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">

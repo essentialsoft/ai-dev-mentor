@@ -27,17 +27,19 @@ import { useState, useEffect } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
+// Interface defining the structure of a course module
 interface Module {
   id: number;
   title: string;
   description: string;
-  icon: any;
-  color: string;
-  difficulty: string;
-  topics: string[];
-  module_path?: string;
+  icon: any; // Component reference for the module's icon
+  color: string; // Gradient color for the module card
+  difficulty: string; // Difficulty level of the module
+  topics: string[]; // Array of topics covered in the module
+  module_path?: string; // Optional path to the module content
 }
 
+// Map of icon components used for modules
 const iconMap = {
   BookOpen,
   Zap,
@@ -61,6 +63,10 @@ const iconMap = {
   ZapIcon
 };
 
+/**
+ * Fetches course modules from the GitHub repository
+ * @returns Promise<Module[]> Array of module data with mapped icons
+ */
 const fetchModules = async () => {
   try {
     const response = await fetch('https://raw.githubusercontent.com/essentialsoft/ai-training-content/refs/heads/dev/modules.json?ts=' + Date.now());
@@ -76,7 +82,7 @@ const fetchModules = async () => {
   }
 };
 
-// This will be replaced by fetched data
+// Initial module data used before fetching from the server
 const initialModules = [
   // Beginner modules
   {
@@ -91,6 +97,11 @@ const initialModules = [
   }
 ];
 
+/**
+ * Returns the appropriate CSS classes for difficulty badge styling
+ * @param difficulty - The difficulty level of the module
+ * @returns string - CSS classes for the difficulty badge
+ */
 const getDifficultyColor = (difficulty: string) => {
   switch (difficulty) {
     case "Beginner": return "bg-emerald-50 text-emerald-700 border-emerald-200";
@@ -101,9 +112,18 @@ const getDifficultyColor = (difficulty: string) => {
   }
 };
 
-// Moved inside the component
-
+/**
+ * CourseModules Component
+ * Displays a filterable grid of course modules with search and filter capabilities.
+ * Features:
+ * - Module cards with icons and difficulty badges
+ * - Search functionality
+ * - Filter by difficulty level
+ * - Filter by topics
+ * - Loading and error states
+ */
 export const CourseModules = () => {
+  // State management for modules and filters
   const [modules, setModules] = useState<Module[]>(initialModules);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -111,6 +131,7 @@ export const CourseModules = () => {
   const [selectedDifficulties, setSelectedDifficulties] = useState<string[]>([]);
   const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
 
+  // Load modules on component mount
   useEffect(() => {
     const loadModules = async () => {
       try {
@@ -129,9 +150,11 @@ export const CourseModules = () => {
     loadModules();
   }, []);
 
+  // Extract unique topics and difficulties from modules for filters
   const allTopics = Array.from(new Set(modules.flatMap(module => module.topics))).sort();
   const allDifficulties = Array.from(new Set(modules.map(module => module.difficulty)));
 
+  // Filter modules based on search term and selected filters
   const filteredModules = modules.filter(module => {
     const matchesSearch = module.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          module.description.toLowerCase().includes(searchTerm.toLowerCase());
@@ -141,6 +164,7 @@ export const CourseModules = () => {
     return matchesSearch && matchesDifficulty && matchesTopics;
   });
 
+  // Toggle handlers for difficulty and topic filters
   const toggleDifficulty = (difficulty: string) => {
     setSelectedDifficulties(prev => 
       prev.includes(difficulty) 
@@ -157,6 +181,7 @@ export const CourseModules = () => {
     );
   };
 
+  // Reset all filters to their initial state
   const clearAllFilters = () => {
     setSearchTerm("");
     setSelectedDifficulties([]);
@@ -171,7 +196,7 @@ export const CourseModules = () => {
             Complete Training Curriculum
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            20 comprehensive modules taking you from GenAI fundamentals to expert-level 
+            20 + comprehensive modules taking you from GenAI fundamentals to expert-level 
             automation and integration in your development workflow.
           </p>
         </div>

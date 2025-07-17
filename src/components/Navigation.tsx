@@ -26,7 +26,7 @@ export const Navigation = () => {
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center space-x-2">
             <Code className="h-8 w-8 text-primary" />
-            <span className="text-2xl font-bold text-foreground">GenAI Training</span>
+            <span className="text-2xl font-bold text-foreground">ESI Training Lab</span>
           </Link>
           
           <div className="hidden md:flex items-center space-x-8">
