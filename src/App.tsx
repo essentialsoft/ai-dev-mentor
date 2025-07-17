@@ -24,22 +24,22 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <Routes>
-            <Route path="/login" element={<Login />} />
-            <Route path="/" element={<Index />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/training-resources" element={<TrainingResources />} />
-            <Route path="/learning-path" element={<LearningPath />} />
-            <Route 
-              path="/module/:id" 
-              element={
-                <ProtectedRoute>
-                  <ModuleDetail />
-                </ProtectedRoute>
-              } 
-            />
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+                <Route path="/login" element={<Login />} />
+                <Route path="/" element={<Index />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/training-resources" element={<TrainingResources />} />
+                <Route path="/learning-path" element={<LearningPath />} />
+                <Route 
+                  path="/module" 
+                  element={
+                  // <ProtectedRoute>
+                    <ModuleDetail />
+                  //</ProtectedRoute>
+                  } 
+                />
+                {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+                <Route path="*" element={<NotFound />} />
+                </Routes>
         </BrowserRouter>
       </TooltipProvider>
     </AuthProvider>
