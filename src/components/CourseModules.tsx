@@ -344,11 +344,6 @@ export const CourseModules = () => {
                 })}
               </div>
               
-              <div className="text-center mt-12">
-                <button className="bg-primary text-primary-foreground px-8 py-4 rounded-lg hover:bg-primary/90 transition-colors font-semibold">
-                  Start Your GenAI Journey
-                </button>
-              </div>
             </div>
           </div>
         )}
