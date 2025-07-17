@@ -202,36 +202,12 @@ export default function TrainingResources() {
         <div className="mb-16">
           <h2 className="text-3xl font-bold text-foreground mb-8 text-center">What You Should Do Now</h2>
           
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* September AI Challenge */}
-            <Card className="border-2 border-primary/20">
-              <CardHeader>
-                <div className="flex items-center space-x-2 mb-2">
-                  <div className="bg-primary text-primary-foreground rounded-full w-8 h-8 flex items-center justify-center font-bold">1</div>
-                  <Target className="h-5 w-5 text-primary" />
-                </div>
-                <CardTitle className="text-xl">Prepare for the September AI Challenge and Client Showcase</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <p className="text-muted-foreground">
-                  In September, teams from CRDC, CCDI Hub, CCDI C3DC, ICDC, CTDC/PopSci, Analysis Tools, DevOps, QA, 
-                  Bioinformatics, and PM will present real-world AI applications to FNL and NCI clients.
-                </p>
-                <p className="text-muted-foreground">
-                  This is your opportunity to showcase how we are using AI today—the third track of our AIDE roadmap.
-                </p>
-                <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
-                  <p className="font-semibold text-amber-800">Final use case selections are due by the August developer meeting.</p>
-                  <p className="text-amber-700 text-sm mt-1">If you need inspiration, revisit ideas discussed at Monday's brainstorming session.</p>
-                </div>
-              </CardContent>
-            </Card>
-
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* AI Training Opportunities */}
             <Card className="border-2 border-primary/20">
               <CardHeader>
                 <div className="flex items-center space-x-2 mb-2">
-                  <div className="bg-primary text-primary-foreground rounded-full w-8 h-8 flex items-center justify-center font-bold">2</div>
+                  <div className="bg-primary text-primary-foreground rounded-full w-8 h-8 flex items-center justify-center font-bold">1</div>
                   <GraduationCap className="h-5 w-5 text-primary" />
                 </div>
                 <CardTitle className="text-xl">Pursue AI & Technical Training Opportunities</CardTitle>
@@ -251,7 +227,7 @@ export default function TrainingResources() {
             <Card className="border-2 border-primary/20">
               <CardHeader>
                 <div className="flex items-center space-x-2 mb-2">
-                  <div className="bg-primary text-primary-foreground rounded-full w-8 h-8 flex items-center justify-center font-bold">3</div>
+                  <div className="bg-primary text-primary-foreground rounded-full w-8 h-8 flex items-center justify-center font-bold">2</div>
                   <Code className="h-5 w-5 text-primary" />
                 </div>
                 <CardTitle className="text-xl">Explore AI Tools at ESI</CardTitle>
@@ -271,7 +247,7 @@ export default function TrainingResources() {
             <Card className="border-2 border-primary/20">
               <CardHeader>
                 <div className="flex items-center space-x-2 mb-2">
-                  <div className="bg-primary text-primary-foreground rounded-full w-8 h-8 flex items-center justify-center font-bold">4</div>
+                  <div className="bg-primary text-primary-foreground rounded-full w-8 h-8 flex items-center justify-center font-bold">3</div>
                   <MessageSquare className="h-5 w-5 text-primary" />
                 </div>
                 <CardTitle className="text-xl">Talk to Your Manager About Training</CardTitle>
