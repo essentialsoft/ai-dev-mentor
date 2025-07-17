@@ -34,10 +34,10 @@ export const Navigation = () => {
               <BookOpen className="h-4 w-4" />
               <span>Courses</span>
             </a>
-            <Link to="/learning-path" className="text-muted-foreground hover:text-primary transition-colors flex items-center space-x-2">
+            {/* <Link to="/learning-path" className="text-muted-foreground hover:text-primary transition-colors flex items-center space-x-2">
               <Users className="h-4 w-4" />
               <span>Learning Path</span>
-            </Link>
+            </Link> */}
             <Link to="/training-resources" className="text-muted-foreground hover:text-primary transition-colors flex items-center space-x-2">
               <GraduationCap className="h-4 w-4" />
               <span>Training Resources</span>
