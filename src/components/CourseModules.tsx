@@ -69,7 +69,7 @@ const iconMap = {
  */
 const fetchModules = async () => {
   try {
-    const response = await fetch('https://raw.githubusercontent.com/essentialsoft/ai-training-content/refs/heads/main/modules.js?ts=' + Date.now());
+    const response = await fetch('https://raw.githubusercontent.com/essentialsoft/ai-training-content/refs/heads/main/modules.json?ts=' + Date.now());
     if (!response.ok) throw new Error('Failed to fetch modules');
     const data = await response.json();
     return data.map((module: any) => ({
