@@ -1,4 +1,3 @@
-
 import { Code, BookOpen, Users, LogOut, User, GraduationCap } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { Link, useNavigate } from "react-router-dom";
@@ -25,12 +24,12 @@ export const Navigation = () => {
       <div className="max-w-7xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center space-x-2">
-            <Code className="h-8 w-8 text-primary" />
-            <span className="text-2xl font-bold text-foreground">ESI Training Lab</span>
+            <img src="/ESI-logo-mobile.svg" alt="ESI Logo" className="h-8 w-auto" />
+            <span className="text-2xl font-bold text-foreground">Training Lab</span>
           </Link>
           
           <div className="hidden md:flex items-center space-x-8">
-            <a href="#courses" className="text-muted-foreground hover:text-primary transition-colors flex items-center space-x-2">
+            <a href="/#courses" className="text-muted-foreground hover:text-primary transition-colors flex items-center space-x-2">
               <BookOpen className="h-4 w-4" />
               <span>Courses</span>
             </a>

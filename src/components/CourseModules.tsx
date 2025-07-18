@@ -308,7 +308,7 @@ export const CourseModules = () => {
                         </div>
                         <div className="flex-1">
                           <div className="flex items-center justify-between mb-2">
-                            <span className="text-sm text-muted-foreground font-mono">Module {module.id}</span>
+                            <span className="text-sm text-muted-foreground font-mono"> </span>
                             <span className={`px-2 py-1 rounded-full text-xs font-medium border ${getDifficultyColor(module.difficulty)}`}>
                               {module.difficulty}
                             </span>
