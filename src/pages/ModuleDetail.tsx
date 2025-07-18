@@ -12,7 +12,7 @@ const ModuleDetail = () => {
     <div className="min-h-screen bg-background">
       <Navigation />
       <div className="pt-20 px-6">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-7xl mx-auto">
           <Link 
             to="/"
             className="inline-flex items-center space-x-2 text-primary hover:text-primary/80 transition-colors mb-8"
