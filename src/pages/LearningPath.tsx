@@ -130,19 +130,19 @@ const LearningPath = () => {
     <div className="min-h-screen bg-background">
       <Navigation />
       
-      <div className="pt-24 pb-16">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <h1 className="text-5xl font-bold text-foreground mb-6">
+      <div className="pt-24 pb-8 sm:pb-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="text-center mb-8 sm:mb-16">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4 sm:mb-6">
               AI Development Knowledge Map
             </h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+            <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto px-4">
               Interactive knowledge map connecting our course modules with curated learning resources
             </p>
           </div>
 
           {/* Mind Map Visualization */}
-          <div className="relative bg-muted/20 rounded-3xl p-8 mb-16 min-h-[600px] overflow-hidden border border-border">
+          <div className="relative bg-muted/20 rounded-2xl sm:rounded-3xl p-4 sm:p-8 mb-8 sm:mb-16 min-h-[400px] sm:min-h-[600px] overflow-hidden border border-border">
             {/* Connection Lines */}
             <svg className="absolute inset-0 w-full h-full pointer-events-none">
               {connections.map((conn, index) => {
@@ -175,13 +175,13 @@ const LearningPath = () => {
                   style={{ left: `${area.position.x}%`, top: `${area.position.y}%` }}
                 >
                   {/* Central Node */}
-                  <div className="bg-primary p-6 rounded-full shadow-lg group-hover:scale-110 transition-all duration-300 z-20">
-                    <IconComponent className="h-8 w-8 text-primary-foreground" />
+                  <div className="bg-primary p-3 sm:p-6 rounded-full shadow-lg group-hover:scale-110 transition-all duration-300 z-20">
+                    <IconComponent className="h-6 w-6 sm:h-8 sm:w-8 text-primary-foreground" />
                   </div>
                   
                   {/* Floating Card on Hover */}
-                  <div className={`absolute w-80 bg-card border border-border rounded-xl p-4 opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto shadow-lg ${
-                    area.position.y < 40 ? 'top-full mt-4' : 'bottom-full mb-4'
+                  <div className={`absolute w-72 sm:w-80 bg-card border border-border rounded-xl p-3 sm:p-4 opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto shadow-lg ${
+                    area.position.y < 40 ? 'top-full mt-2 sm:mt-4' : 'bottom-full mb-2 sm:mb-4'
                   } ${
                     area.position.x < 30 ? 'left-0' : area.position.x > 70 ? 'right-0' : 'left-1/2 transform -translate-x-1/2'
                   }`}
@@ -242,8 +242,8 @@ const LearningPath = () => {
                   </div>
                   
                   {/* Area Label */}
-                  <div className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2 whitespace-nowrap">
-                    <span className="text-foreground text-sm font-medium bg-background/90 px-2 py-1 rounded border border-border">
+                  <div className="absolute top-full mt-1 sm:mt-2 left-1/2 transform -translate-x-1/2 whitespace-nowrap">
+                    <span className="text-foreground text-xs sm:text-sm font-medium bg-background/90 px-1 sm:px-2 py-1 rounded border border-border">
                       {area.title}
                     </span>
                   </div>
@@ -253,11 +253,11 @@ const LearningPath = () => {
 
             {/* Central Hub */}
             <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-              <div className="bg-primary p-8 rounded-full shadow-lg">
-                <Trophy className="h-12 w-12 text-primary-foreground" />
+              <div className="bg-primary p-4 sm:p-8 rounded-full shadow-lg">
+                <Trophy className="h-8 w-8 sm:h-12 sm:w-12 text-primary-foreground" />
               </div>
-              <div className="absolute top-full mt-4 left-1/2 transform -translate-x-1/2 whitespace-nowrap">
-                <span className="text-foreground text-lg font-bold bg-background/90 px-4 py-2 rounded border border-border">
+              <div className="absolute top-full mt-2 sm:mt-4 left-1/2 transform -translate-x-1/2 whitespace-nowrap">
+                <span className="text-foreground text-sm sm:text-lg font-bold bg-background/90 px-2 sm:px-4 py-1 sm:py-2 rounded border border-border">
                   AI Mastery
                 </span>
               </div>
