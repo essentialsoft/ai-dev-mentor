@@ -23,7 +23,7 @@ const MOCK_USERS = [
   { id: '3', email: 'admin@example.com', password: 'password', name: 'Admin User', role: 'admin' as const }
 ];
 
-export const AuthProvider = ({ children }: { children: ReactNode }) => {
+export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
