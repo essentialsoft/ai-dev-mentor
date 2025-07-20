@@ -1,5 +1,5 @@
 
-import { Code, BookOpen, Users, LogOut, User, GraduationCap } from "lucide-react";
+import { Code, BookOpen, Users, LogOut, User, GraduationCap, Menu } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -10,10 +10,20 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 export const Navigation = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
 
   const handleLogout = () => {
     logout();
@@ -74,6 +84,83 @@ export const Navigation = () => {
                 </Button>
               </Link>
             )}
+          </div>
+
+          {/* Mobile Navigation */}
+          <div className="md:hidden flex items-center space-x-2">
+            {user && !isMobile && (
+              <span className="text-sm text-muted-foreground">{user.name}</span>
+            )}
+            
+            <Drawer>
+              <DrawerTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <Menu className="h-6 w-6" />
+                </Button>
+              </DrawerTrigger>
+              <DrawerContent>
+                <DrawerHeader>
+                  <DrawerTitle>Navigation</DrawerTitle>
+                </DrawerHeader>
+                <div className="p-4 space-y-4">
+                  <DrawerClose asChild>
+                    <a href="#courses" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-muted transition-colors">
+                      <BookOpen className="h-5 w-5 text-primary" />
+                      <span className="text-lg">Courses</span>
+                    </a>
+                  </DrawerClose>
+                  
+                  <DrawerClose asChild>
+                    <Link to="/learning-path" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-muted transition-colors">
+                      <Users className="h-5 w-5 text-primary" />
+                      <span className="text-lg">Learning Path</span>
+                    </Link>
+                  </DrawerClose>
+                  
+                  <DrawerClose asChild>
+                    <Link to="/training-resources" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-muted transition-colors">
+                      <GraduationCap className="h-5 w-5 text-primary" />
+                      <span className="text-lg">Training Resources</span>
+                    </Link>
+                  </DrawerClose>
+                  
+                  <DrawerClose asChild>
+                    <Link to="/about" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-muted transition-colors">
+                      <Users className="h-5 w-5 text-primary" />
+                      <span className="text-lg">About</span>
+                    </Link>
+                  </DrawerClose>
+
+                  <div className="border-t pt-4">
+                    {user ? (
+                      <div className="space-y-2">
+                        <div className="flex items-center space-x-3 p-3">
+                          <User className="h-5 w-5 text-primary" />
+                          <span className="text-lg font-medium">{user.name}</span>
+                        </div>
+                        <DrawerClose asChild>
+                          <button
+                            onClick={handleLogout}
+                            className="w-full flex items-center space-x-3 p-3 rounded-lg hover:bg-muted transition-colors text-left"
+                          >
+                            <LogOut className="h-5 w-5 text-primary" />
+                            <span className="text-lg">Sign Out</span>
+                          </button>
+                        </DrawerClose>
+                      </div>
+                    ) : (
+                      <DrawerClose asChild>
+                        <Link to="/login" className="w-full">
+                          <Button className="w-full text-lg py-6">
+                            Sign In
+                          </Button>
+                        </Link>
+                      </DrawerClose>
+                    )}
+                  </div>
+                </div>
+              </DrawerContent>
+            </Drawer>
           </div>
         </div>
       </div>
