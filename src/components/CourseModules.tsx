@@ -26,6 +26,7 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const courseModules = [
   // Beginner modules
@@ -240,6 +241,7 @@ export const CourseModules = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedDifficulties, setSelectedDifficulties] = useState<string[]>([]);
   const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
+  const isMobile = useIsMobile();
 
   const filteredModules = courseModules.filter(module => {
     const matchesSearch = module.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -285,80 +287,97 @@ export const CourseModules = () => {
           </p>
         </div>
         
-        <div className="flex gap-8">
-          {/* Sidebar Filters */}
-          <div className="w-80 flex-shrink-0">
-            <div className="bg-card border border-border rounded-xl p-6 sticky top-6">
-              {/* Search */}
-              <div className="mb-6">
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input
-                    placeholder="Search"
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                    className="pl-9"
-                  />
+        <div className={`flex ${isMobile ? 'flex-col' : 'gap-8'}`}>
+          {/* Sidebar Filters - Hidden on mobile */}
+          {!isMobile && (
+            <div className="w-80 flex-shrink-0">
+              <div className="bg-card border border-border rounded-xl p-6 sticky top-6">
+                {/* Search */}
+                <div className="mb-6">
+                  <div className="relative">
+                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input
+                      placeholder="Search"
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                      className="pl-9"
+                    />
+                  </div>
                 </div>
-              </div>
 
-              {/* Filters Header */}
-              <div className="flex items-center justify-between mb-6">
-                <h3 className="text-lg font-semibold text-foreground">Filters</h3>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={clearAllFilters}
-                  className="text-muted-foreground hover:text-foreground"
-                >
-                  Clear All
-                </Button>
-              </div>
-
-              {/* Level Filter */}
-              <div className="mb-6">
-                <h4 className="font-medium text-foreground mb-3 flex items-center">
-                  <Filter className="h-4 w-4 mr-2" />
-                  Level
-                </h4>
-                <div className="space-y-2">
-                  {allDifficulties.map(difficulty => (
-                    <label key={difficulty} className="flex items-center space-x-2 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={selectedDifficulties.includes(difficulty)}
-                        onChange={() => toggleDifficulty(difficulty)}
-                        className="rounded border-border"
-                      />
-                      <span className="text-sm text-foreground">{difficulty}</span>
-                    </label>
-                  ))}
+                {/* Filters Header */}
+                <div className="flex items-center justify-between mb-6">
+                  <h3 className="text-lg font-semibold text-foreground">Filters</h3>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={clearAllFilters}
+                    className="text-muted-foreground hover:text-foreground"
+                  >
+                    Clear All
+                  </Button>
                 </div>
-              </div>
 
-              {/* Popular Topics Filter */}
-              <div>
-                <h4 className="font-medium text-foreground mb-3">Popular Topics</h4>
-                <div className="space-y-2">
-                  {allTopics.map(topic => (
-                    <label key={topic} className="flex items-center space-x-2 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={selectedTopics.includes(topic)}
-                        onChange={() => toggleTopic(topic)}
-                        className="rounded border-border"
-                      />
-                      <span className="text-sm text-foreground">{topic}</span>
-                    </label>
-                  ))}
+                {/* Level Filter */}
+                <div className="mb-6">
+                  <h4 className="font-medium text-foreground mb-3 flex items-center">
+                    <Filter className="h-4 w-4 mr-2" />
+                    Level
+                  </h4>
+                  <div className="space-y-2">
+                    {allDifficulties.map(difficulty => (
+                      <label key={difficulty} className="flex items-center space-x-2 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={selectedDifficulties.includes(difficulty)}
+                          onChange={() => toggleDifficulty(difficulty)}
+                          className="rounded border-border"
+                        />
+                        <span className="text-sm text-foreground">{difficulty}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Popular Topics Filter */}
+                <div>
+                  <h4 className="font-medium text-foreground mb-3">Popular Topics</h4>
+                  <div className="space-y-2">
+                    {allTopics.map(topic => (
+                      <label key={topic} className="flex items-center space-x-2 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={selectedTopics.includes(topic)}
+                          onChange={() => toggleTopic(topic)}
+                          className="rounded border-border"
+                        />
+                        <span className="text-sm text-foreground">{topic}</span>
+                      </label>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          )}
+
+          {/* Mobile Search - Only visible on mobile */}
+          {isMobile && (
+            <div className="mb-6">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input
+                  placeholder="Search modules..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="pl-9"
+                />
+              </div>
+            </div>
+          )}
 
           {/* Main Content */}
           <div className="flex-1">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className={`grid gap-6 ${isMobile ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'}`}>
               {filteredModules.map((module) => {
                 const IconComponent = module.icon;
                 return (
