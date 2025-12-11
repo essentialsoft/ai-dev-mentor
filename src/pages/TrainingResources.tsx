@@ -119,6 +119,11 @@ const aiTools = [
     contact: "Ye Wu"
   },
   {
+    name: "ChatGPT API",
+    purpose: "Integrate ChatGPT LLM into apps (non-NCI data only)",
+    contact: "Ye Wu"
+  },
+  {
     name: "Cursor",
     purpose: "AI coding assistant to write, debug, and refactor faster",
     contact: "Ming Ying"
@@ -132,37 +137,36 @@ const aiTools = [
     name: "Loveable",
     purpose: "No-code platform for AI-powered assistants and prototypes",
     contact: "Yizhen Chen"
-  },
-  {
-    name: "ChatGPT API",
-    purpose: "Integrate ChatGPT LLM into apps (non-NCI data only)",
-    contact: "Ye Wu"
   }
 ];
 
 const freeResources = [
   {
     name: "AWS Skill Builder",
-    description: "All ESI staff can access free, online, on-demand AI and technical learning through AWS.",
-    type: "Free"
+    description: "You can enroll in free, online, and on-demand technical learning courses through the Amazon Web Services Skill Builder. Create a training and certification account with your personal email address to access the catalog of courses.",
+    type: "Free",
+    link: "https://skillbuilder.aws/?cta=free"
   },
   {
-    name: "Udemy (Montgomery County Library)",
-    description: "If you hold a Montgomery County Library card, you can access Udemy courses for free.",
-    type: "Free"
-  }
+    name: "Udemy (Public Library)",
+    description: "You may be able to access Udemy courses for free through your public library. Find out whether your library offers this option and instructions to access the license.",
+    type: "Free",
+    link: "https://mcpl.aspendiscovery.org/WebBuilder/WebResource?id=5"
+  },
 ];
 
 const licensedPlatforms = [
   {
     name: "PluralSight",
     description: "Technical deep dives into AI, software development, cloud, and data science.",
-    contact: "Rebecca Ferleman"
   },
   {
     name: "Udemy (Corporate License)",
     description: "A curated library of AI and technology courses.",
-    contact: "Rebecca Ferleman"
+  },
+  {
+    name: "Coursera",
+    description: "University-backed specializations and professional certificates across data, AI, and business.",
   }
 ];
 
@@ -173,104 +177,82 @@ export default function TrainingResources() {
       
       <div className="max-w-7xl mx-auto px-6 py-12">
         {/* Hero Section */}
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
+        <div className="mx-auto max-w-7xl mb-16">
+          <h1 className="mx-auto text-4xl md:text-5xl font-bold text-foreground mb-6">
             ESI Training Resources Hub
           </h1>
           <p className="text-2xl font-semibold text-primary mb-6">
             Lead the Change. Build with AI.
           </p>
-          <div className="max-w-4xl mx-auto space-y-4 text-lg text-muted-foreground">
+          <div className="max-w-7xl mx-auto space-y-4 text-lg text-muted-foreground">
             <p>
-              We are not at the edge of a trend — we are in the midst of a transformation. AI is not optional. It is necessary. 
-              It is reshaping industries, roles, and expectations—and it's time for us to lead, not follow.
+              We are not at the edge of a trend — we are in the midst of a transformation. AI is not optional. It is necessary. It is reshaping industries, roles, and expectations—and it's time for us to lead, not follow.
             </p>
             <p>
-              We are not changing our culture. Our values of innovation, humility, collaboration, and integrity remain constant. 
-              What is changing is how we think, how we build, and how we deliver.
+              We are not changing our culture. Our values of innovation, humility, collaboration, and integrity remain constant. What is changing is how we think, how we build, and how we deliver.
             </p>
             <p className="font-semibold text-foreground">
               As Ye said: "AI is in our DNA."
             </p>
             <p>
-              To support you in this transformation, we've curated resources to help you learn, explore, and lead with AI.
+             To support you in this transformation, we've curated resources to help you learn, explore, and lead with AI.
             </p>
           </div>
         </div>
 
-        {/* What You Should Do Now Section */}
-        <div className="mb-16">
-          <h2 className="text-3xl font-bold text-foreground mb-8 text-center">What You Should Do Now</h2>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* AI Training Opportunities */}
-            <Card className="border-2 border-primary/20">
-              <CardHeader>
-                <div className="flex items-center space-x-2 mb-2">
-                  <div className="bg-primary text-primary-foreground rounded-full w-8 h-8 flex items-center justify-center font-bold">1</div>
-                  <GraduationCap className="h-5 w-5 text-primary" />
-                </div>
-                <CardTitle className="text-xl">Pursue AI & Technical Training Opportunities</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground mb-4">
-                  Multiple training options are available to help you develop AI skills and stay current with technology.
-                </p>
-                <Button className="w-full">
-                  <BookOpen className="h-4 w-4 mr-2" />
-                  Explore Training Options Below
-                </Button>
-              </CardContent>
-            </Card>
+          {/* What You Should Do Now Section */}
+          <div className="mb-16">
+            <h2 className="text-3xl font-bold text-foreground mb-8">What You Should Do Now</h2>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+              {/* AI Training Opportunities */}
+              <Card className="border-2 border-primary/20">
+                <CardHeader>
+                  <div className="flex items-center space-x-2 mb-2">
+                  </div>
+                  <CardTitle className="text-xl">Pursue Training Opportunities</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground mb-4">
+                   Multiple training options are available to help you develop AI skills and stay current with technology.
+                  </p>
+                </CardContent>
+              </Card>
 
-            {/* AI Tools at ESI */}
-            <Card className="border-2 border-primary/20">
-              <CardHeader>
-                <div className="flex items-center space-x-2 mb-2">
-                  <div className="bg-primary text-primary-foreground rounded-full w-8 h-8 flex items-center justify-center font-bold">2</div>
-                  <Code className="h-5 w-5 text-primary" />
-                </div>
-                <CardTitle className="text-xl">Explore AI Tools at ESI</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground mb-4">
-                  Ready to put AI to work? These tools are available through ESI's internal Proof of Concept (POC) programs.
-                </p>
-                <Button className="w-full" variant="outline">
-                  <Lightbulb className="h-4 w-4 mr-2" />
-                  View Available Tools Below
-                </Button>
-              </CardContent>
-            </Card>
+              {/* AI Tools at ESI */}
+              <Card className="border-2 border-primary/20">
+                <CardHeader>
+                  <div className="flex items-center space-x-2 mb-2">
+                  </div>
+                  <CardTitle className="text-xl">Explore AI Tools at ESI</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground mb-4">
+                   Ready to put AI to work? These tools are available through ESI's internal Proof of Concept (POC) programs.
+                  </p>
+                </CardContent>
+              </Card>
 
-            {/* Talk to Manager */}
-            <Card className="border-2 border-primary/20">
-              <CardHeader>
-                <div className="flex items-center space-x-2 mb-2">
-                  <div className="bg-primary text-primary-foreground rounded-full w-8 h-8 flex items-center justify-center font-bold">3</div>
-                  <MessageSquare className="h-5 w-5 text-primary" />
-                </div>
-                <CardTitle className="text-xl">Talk to Your Manager About Training</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <p className="text-muted-foreground">
-                  Your manager can help identify the right training opportunities aligned with your current work and career goals.
-                </p>
-                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                  <h4 className="font-semibold text-blue-800 mb-2">Performance Reviews & AI</h4>
-                  <ul className="text-blue-700 text-sm space-y-1">
-                    <li>• AI training and adoption will be reflected in performance goals</li>
-                    <li>• Updates will apply to 2025 reviews (for those who haven't received theirs yet)</li>
-                  </ul>
-                </div>
-              </CardContent>
-            </Card>
+              {/* Talk to Manager */}
+              <Card className="border-2 border-primary/20">
+                <CardHeader>
+                  <div className="flex items-center space-x-2 mb-2">
+                  </div>
+                  <CardTitle className="text-xl">Link Your Certification</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-muted-foreground">
+                  Once you’ve earned an AWS certification, follow our instructions to link it to ESI’s Amazon Partnership Network (APN) account. 
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
           </div>
-        </div>
 
         {/* Free Training Resources */}
         <div className="mb-16">
-          <h2 className="text-3xl font-bold text-foreground mb-8">Free Training Resources</h2>
+          <h2 className="text-3xl font-bold text-foreground mb-8">Pursue Training Opportunities</h2>
+          <h3 className="text-2xl font-semibold text-foreground mb-6">Free Training Resources</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {freeResources.map((resource, index) => (
               <Card key={index} className="hover:shadow-lg transition-shadow">
@@ -284,6 +266,11 @@ export default function TrainingResources() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground">{resource.description}</p>
+                  <div className="mr-2 mt-4">
+                      <Button size="sm" variant="outline" asChild>
+                        <a href={resource.link} aria-label="start training">Start Training</a>
+                      </Button>
+                </div>
                 </CardContent>
               </Card>
             ))}
@@ -292,8 +279,8 @@ export default function TrainingResources() {
 
         {/* Licensed Platforms */}
         <div className="mb-16">
-          <h2 className="text-3xl font-bold text-foreground mb-4">Training Platform Subscriptions (License Required)</h2>
-          <p className="text-muted-foreground mb-8">To request a license, please contact Rebecca Ferleman.</p>
+          <h2 className="text-3xl font-bold text-foreground mb-4">Licensed Training Resources </h2>
+          <p className="text-muted-foreground mb-8">We hold enterprise licenses for the following training platforms. Licenses are limited and available upon request.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {licensedPlatforms.map((platform, index) => (
               <Card key={index} className="hover:shadow-lg transition-shadow">
@@ -301,14 +288,14 @@ export default function TrainingResources() {
                   <div className="flex items-center justify-between">
                     <CardTitle className="text-lg">{platform.name}</CardTitle>
                     <Badge variant="outline" className="bg-amber-50 text-amber-700 border-amber-200">
-                      License Required
+                      ESI hold License 
                     </Badge>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-4">{platform.description}</p>
                   <Button size="sm" variant="outline">
-                    Contact {platform.contact}
+                   <a href="mailto:hr@essential-soft.com" aria-label="Email HR to request APN account">Contact HR </a>
                   </Button>
                 </CardContent>
               </Card>
@@ -318,7 +305,9 @@ export default function TrainingResources() {
 
         {/* AI Tools Table */}
         <div className="mb-16">
-          <h2 className="text-3xl font-bold text-foreground mb-8">AI Tools Available at ESI</h2>
+          <h2 className="text-3xl font-bold text-foreground mb-8">Explore Enterprise AI Tools </h2>
+          <p className="text-muted-foreground mb-8">We hold enterprise licenses for AI tools. Request a license to use for training projects and work.</p>
+        
           <Card>
             <CardContent className="p-0">
               <div className="overflow-x-auto">
@@ -348,7 +337,72 @@ export default function TrainingResources() {
             </CardContent>
           </Card>
         </div>
+    {/*Link Your Certification Section */}
+        <div className="mb-16">
+          <h2 className="text-3xl font-bold text-foreground mb-8">Link Your Certification</h2>
+           <p className="text-muted-foreground mb-8">Once you’ve earned an AWS certification, you should link it to ESI’s Amazon Partnership Network (APN) account. </p>
+         
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {/* AI Training Opportunities */}
+            <Card className=" border-2 border-primary/20">
+              <CardHeader>
+                <CardTitle className="text-xl">    <span className="flex items-center space-x-2 mb-2 absolute">
+                  <div className="bg-primary text-primary-foreground rounded-full w-8 h-8 flex items-center justify-center font-bold">1</div>
+                </span>
+                <span className="pl-[50px]">Join ESI APN Account</span></CardTitle>
+              </CardHeader>
+              <CardContent className="ml-10">
+                <p className="text-muted-foreground mb-4">
+                  If this is your first certification, we'll need to invite you to our ESI APN account. To do that, follow these steps:
+                  </p>
+                <ol className="list-decimal list-inside text-muted-foreground mb-4 space-y-2">
+                  <li>
+                    Submit a request to HR  for an APN user account. You will receive an invitation to join our APN through your ESI email.
+                  
+                  </li>
+                  <li>Click the link in the email from AWS to set up your account using your ESI email address.</li>
+                  <li>Fill out the sign-up form and click Verify Email to confirm your ESI email with AWS.</li>
+                </ol>
 
+                <div className="mr-2">
+                      <Button size="sm" variant="outline" asChild>
+                        <a href="mailto:hr@essential-soft.com" aria-label="Email HR to request APN account">Contact HR </a>
+                      </Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="border-2 border-primary/20">
+                  <CardHeader>
+                <CardTitle className="text-xl">    <span className="flex items-center space-x-2 mb-2 absolute">
+                  <div className="bg-primary text-primary-foreground rounded-full w-8 h-8 flex items-center justify-center font-bold">2</div>
+                </span>
+                <span className="pl-[50px]">Link Certifications</span></CardTitle>
+              </CardHeader>
+              <CardContent  className="ml-10">
+                <p className="text-muted-foreground mb-4">
+                  Once you've set up your APN user account, you can link your certification to ESI:
+                </p> 
+                
+                <ol className="list-decimal list-inside text-muted-foreground mb-4 space-y-2">
+                  <li>Log into ESI's APN.</li>
+                  <li>Under My Profile (at the top right), click My AWS Certifications.</li>
+                  <li>Find the option to add your AWS Training and Certification (T&C) Account Email (the personal email you used to access the AWS Skill builder).</li>
+                  <li> Add your T&C email to your APN Account profile to push your certifications to ESI’s APN Account. </li>
+                  <li> Email ESI HR so they can record your certification.</li>
+                </ol>
+
+                 <div className="mr-2">
+                      <Button size="sm" variant="outline" asChild>
+                        <a href="mailto:hr@essential-soft.com" aria-label="Email HR to request APN account">Contact HR </a>
+                      </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+
+        
         {/* Support Section */}
         <div className="bg-primary/5 border border-primary/10 rounded-2xl p-12 mb-16">
           <h2 className="text-3xl font-bold text-foreground mb-6 text-center">We're Here to Support You</h2>
@@ -361,13 +415,19 @@ export default function TrainingResources() {
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2">
                   <Users className="h-5 w-5 text-primary" />
-                  <span>Leadership Q&A</span>
+                  <span>Ask AI Task Force</span>
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground">
-                  Ye Wu and Kai-ling will join team project meetings next week to answer questions.
+                 Have a question about a tool, process, or concept? Our AI taskforce can help.
                 </p>
+                  <Button size="sm" variant="outline" asChild>
+                  <a href="mailto:AITaskForce@essential-soft.com" aria-label="Email AI Task Force">
+                    <ExternalLink className="h-4 w-4 mr-2" />
+                    Email AI Task Force
+                  </a>
+                </Button>
               </CardContent>
             </Card>
             
@@ -375,140 +435,21 @@ export default function TrainingResources() {
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2">
                   <TrendingUp className="h-5 w-5 text-primary" />
-                  <span>Feedback Opportunity</span>
+                  <span>Post in #TechTalk</span>
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground mb-4">
-                  If you haven't already, please complete the All Hands Survey — your feedback shapes what's next.
+                 Struggling with a concept or need a study buddy? Start a conversation in our #TechTalk Slack channel.
                 </p>
-                <Button size="sm">
-                  <ExternalLink className="h-4 w-4 mr-2" />
-                  Take Survey
+                <Button size="sm" variant="outline" asChild>
+                  <a href="https://esi-4fd1891.slack.com/archives/C04HPNH0AUS" aria-label="Email AI Task Force">
+                    <ExternalLink className="h-4 w-4 mr-2" />
+                    Start a conversation
+                  </a>
                 </Button>
               </CardContent>
             </Card>
-          </div>
-        </div>
-
-        {/* Original Training Programs Section */}
-        <div className="mb-16">
-          <h2 className="text-3xl font-bold text-foreground mb-8">ESi Training Programs</h2>
-          
-          {/* Stats */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
-            {[
-              { label: "Training Programs", value: "15+", icon: BookOpen },
-              { label: "Hours of Content", value: "120+", icon: Clock },
-              { label: "Expert Instructors", value: "8", icon: Users },
-              { label: "Satisfaction Rate", value: "98%", icon: Star }
-            ].map((stat, index) => (
-              <div key={index} className="text-center p-6 bg-card border border-border rounded-lg">
-                <stat.icon className="h-8 w-8 text-primary mx-auto mb-2" />
-                <div className="text-3xl font-bold text-foreground">{stat.value}</div>
-                <div className="text-sm text-muted-foreground">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-
-          {/* Training Resources Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {trainingResources.map((resource) => (
-              <Card key={resource.id} className="group hover:shadow-lg transition-all duration-300">
-                <CardHeader>
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="flex items-center space-x-2">
-                      {getTypeIcon(resource.type)}
-                      <Badge variant="outline" className="text-xs">
-                        {resource.type}
-                      </Badge>
-                    </div>
-                    <Badge 
-                      variant="outline" 
-                      className={`text-xs ${getLevelColor(resource.level)}`}
-                    >
-                      {resource.level}
-                    </Badge>
-                  </div>
-                  
-                  <CardTitle className="text-xl group-hover:text-primary transition-colors">
-                    {resource.title}
-                  </CardTitle>
-                  
-                  <CardDescription className="text-sm leading-relaxed">
-                    {resource.description}
-                  </CardDescription>
-                </CardHeader>
-                
-                <CardContent className="space-y-4">
-                  {/* Resource Details */}
-                  <div className="flex items-center justify-between text-sm text-muted-foreground">
-                    <div className="flex items-center space-x-4">
-                      <div className="flex items-center space-x-1">
-                        <Clock className="h-4 w-4" />
-                        <span>{resource.duration}</span>
-                      </div>
-                      <div className="flex items-center space-x-1">
-                        <Video className="h-4 w-4" />
-                        <span>{resource.format}</span>
-                      </div>
-                    </div>
-                    <span className="font-medium">{resource.instructor}</span>
-                  </div>
-                  
-                  {/* Materials */}
-                  <div className="space-y-2">
-                    <h4 className="text-sm font-medium text-foreground">Available Materials:</h4>
-                    <div className="grid grid-cols-1 gap-2">
-                      {resource.materials.map((material, index) => (
-                        <div key={index} className="flex items-center justify-between p-2 bg-muted/50 rounded text-sm">
-                          <div className="flex items-center space-x-2">
-                            <FileText className="h-3 w-3 text-muted-foreground" />
-                            <span>{material.name}</span>
-                          </div>
-                          <div className="flex items-center space-x-2">
-                            <span className="text-xs text-muted-foreground">{material.size}</span>
-                            <Button size="sm" variant="ghost" className="h-6 w-6 p-0">
-                              <Download className="h-3 w-3" />
-                            </Button>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                  
-                  {/* Actions */}
-                  <div className="flex space-x-2 pt-4">
-                    <Button className="flex-1" size="sm">
-                      <ExternalLink className="h-4 w-4 mr-2" />
-                      Register Now
-                    </Button>
-                    <Button variant="outline" size="sm">
-                      <Video className="h-4 w-4 mr-2" />
-                      Preview
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-
-        {/* Call to Action */}
-        <div className="text-center bg-primary/5 border border-primary/10 rounded-2xl p-12">
-          <h3 className="text-2xl font-bold text-foreground mb-4">
-            Ready to Transform Your Development Process?
-          </h3>
-          <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Join hundreds of developers who have already enhanced their productivity with ESi's comprehensive GenAI training programs.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="px-8">
-              Browse All Programs
-            </Button>
-            <Button size="lg" variant="outline" className="px-8">
-              Contact ESi Team
-            </Button>
           </div>
         </div>
       </div>
