@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Loader2, Mail, Lock } from 'lucide-react';
+import { siteContent } from '@/lib/site-content';
 
 interface LoginFormProps {
   onSuccess: () => void;
@@ -37,9 +38,9 @@ export const LoginForm = ({ onSuccess }: LoginFormProps) => {
   return (
     <Card className="w-full max-w-md mx-auto">
       <CardHeader className="text-center">
-        <CardTitle className="text-2xl font-bold">Welcome Back</CardTitle>
+        <CardTitle className="text-2xl font-bold">{siteContent.login.formTitle}</CardTitle>
         <CardDescription>
-          Sign in to continue your GenAI learning journey
+          {siteContent.login.formDescription}
         </CardDescription>
       </CardHeader>
       <CardContent>

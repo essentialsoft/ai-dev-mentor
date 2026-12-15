@@ -50,6 +50,27 @@ npm run dev
 - Click on "New codespace" to launch a new Codespace environment.
 - Edit files directly within the Codespace and commit and push your changes once you're done.
 
+## Edit site content
+
+The Markdown files in [src/content](src/content) define the site's editorial content. Edit the YAML fields between the `---` lines for titles, lists, links, and other structured data. Use ordinary Markdown for the prose below the closing `---`.
+
+| Content | Files |
+| --- | --- |
+| Site name, navigation, and page metadata | [site.md](src/content/site.md) |
+| Homepage and About page | [home.md](src/content/home.md), [about.md](src/content/about.md) |
+| Training modules and individual lesson pages | [curriculum.md](src/content/curriculum.md), [lessons](src/content/lessons) |
+| Knowledge map and training resources | [learning-path.md](src/content/learning-path.md), [training-resources.md](src/content/training-resources.md) |
+| Career levels, skills, technical tracks, and course recommendations | [software-development-path.md](src/content/software-development-path.md), [gale-udemy-courses.md](src/content/gale-udemy-courses.md) |
+| ESi career expectations | [esi-career-guide.md](src/content/esi-career-guide.md) |
+
+To add a course recommendation, use its Gale Udemy URL slug as the key in `gale-udemy-courses.md`, then add that key to the relevant `courseIds` lists in the career levels and technical tracks. Leave `courseIds` out of a level or skill to hide its course section.
+
+The `expectation` field supplies the summary in each career level overview. Edit a guide item's `byLevel` entries in `esi-career-guide.md` to update its descriptions.
+
+To add a lesson, use the same numeric `id` in the curriculum entry and the lesson file. Set `available: true` on the curriculum entry to show its module link.
+
+Refresh the preview after editing a file with `npm run dev` running. Run `npm run build` to validate the content and produce the updated site in `dist`.
+
 ## What technologies are used for this project?
 
 This project is built with:

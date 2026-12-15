@@ -1,7 +1,9 @@
 
-import { Code, BookOpen, Users, LogOut, User, GraduationCap, Menu } from "lucide-react";
+import { Code, LogOut, User, Menu } from "lucide-react";
+import { contentIcon } from "@/lib/content-icons";
+import { siteContent } from "@/lib/site-content";
 import { useAuth } from "@/contexts/AuthContext";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -33,30 +35,24 @@ export const Navigation = () => {
   return (
     <nav className="bg-background border-b border-border shadow-sm">
       <div className="max-w-7xl mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          <Link to="/" className="flex items-center space-x-2">
+        <div className="flex items-center justify-between gap-4">
+          <Link to="/" className="flex shrink-0 items-center space-x-2">
             <Code className="h-8 w-8 text-primary" />
-            <span className="text-2xl font-bold text-foreground">GenAI Training</span>
+            <span className="text-2xl font-bold text-foreground">{siteContent.brand}</span>
           </Link>
           
-          <div className="hidden md:flex items-center space-x-8">
-            <a href="#courses" className="text-muted-foreground hover:text-primary transition-colors flex items-center space-x-2">
-              <BookOpen className="h-4 w-4" />
-              <span>Courses</span>
-            </a>
-            <Link to="/learning-path" className="text-muted-foreground hover:text-primary transition-colors flex items-center space-x-2">
-              <Users className="h-4 w-4" />
-              <span>Learning Path</span>
-            </Link>
-            <Link to="/training-resources" className="text-muted-foreground hover:text-primary transition-colors flex items-center space-x-2">
-              <GraduationCap className="h-4 w-4" />
-              <span>Training Resources</span>
-            </Link>
-            <Link to="/about" className="text-muted-foreground hover:text-primary transition-colors flex items-center space-x-2">
-              <Users className="h-4 w-4" />
-              <span>About</span>
-            </Link>
-            
+          <div className="hidden lg:flex items-center space-x-4 xl:space-x-8">
+            {siteContent.navigation.map(({ label, href, icon, highlight }) => {
+              const Icon = contentIcon(icon);
+              const NavigationLink = highlight ? NavLink : Link;
+              return (
+                <NavigationLink key={href} to={href} className="text-muted-foreground hover:text-primary transition-colors flex items-center space-x-2 aria-[current=page]:text-primary">
+                  <Icon aria-hidden="true" className="h-4 w-4" />
+                  <span>{label}</span>
+                </NavigationLink>
+              );
+            })}
+
             {user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -87,49 +83,34 @@ export const Navigation = () => {
           </div>
 
           {/* Mobile Navigation */}
-          <div className="md:hidden flex items-center space-x-2">
+          <div className="lg:hidden flex items-center space-x-2">
             {user && !isMobile && (
               <span className="text-sm text-muted-foreground">{user.name}</span>
             )}
             
             <Drawer>
               <DrawerTrigger asChild>
-                <Button variant="ghost" size="icon">
+                <Button variant="ghost" size="icon" aria-label="Open navigation">
                   <Menu className="h-6 w-6" />
                 </Button>
               </DrawerTrigger>
-              <DrawerContent>
+              <DrawerContent className="max-h-[90dvh]" aria-describedby={undefined}>
                 <DrawerHeader>
                   <DrawerTitle>Navigation</DrawerTitle>
                 </DrawerHeader>
-                <div className="p-4 space-y-4">
-                  <DrawerClose asChild>
-                    <a href="#courses" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-muted transition-colors">
-                      <BookOpen className="h-5 w-5 text-primary" />
-                      <span className="text-lg">Courses</span>
-                    </a>
-                  </DrawerClose>
-                  
-                  <DrawerClose asChild>
-                    <Link to="/learning-path" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-muted transition-colors">
-                      <Users className="h-5 w-5 text-primary" />
-                      <span className="text-lg">Learning Path</span>
-                    </Link>
-                  </DrawerClose>
-                  
-                  <DrawerClose asChild>
-                    <Link to="/training-resources" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-muted transition-colors">
-                      <GraduationCap className="h-5 w-5 text-primary" />
-                      <span className="text-lg">Training Resources</span>
-                    </Link>
-                  </DrawerClose>
-                  
-                  <DrawerClose asChild>
-                    <Link to="/about" className="flex items-center space-x-3 p-3 rounded-lg hover:bg-muted transition-colors">
-                      <Users className="h-5 w-5 text-primary" />
-                      <span className="text-lg">About</span>
-                    </Link>
-                  </DrawerClose>
+                <div className="space-y-2 overflow-y-auto px-4 pb-4">
+                  {siteContent.navigation.map(({ label, href, icon, highlight }) => {
+                    const Icon = contentIcon(icon);
+                    const NavigationLink = highlight ? NavLink : Link;
+                    return (
+                      <DrawerClose key={href} asChild>
+                        <NavigationLink to={href} className="flex items-center space-x-3 p-3 rounded-lg hover:bg-muted transition-colors aria-[current=page]:bg-primary/5 aria-[current=page]:text-primary">
+                          <Icon aria-hidden="true" className="h-5 w-5 text-primary" />
+                          <span className="text-lg">{label}</span>
+                        </NavigationLink>
+                      </DrawerClose>
+                    );
+                  })}
 
                   <div className="border-t pt-4">
                     {user ? (

@@ -1,9 +1,10 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { LoginForm } from '@/components/LoginForm';
 import { Navigation } from '@/components/Navigation';
 import { Code } from 'lucide-react';
+import { siteContent } from '@/lib/site-content';
 
 const Login = () => {
   const navigate = useNavigate();
@@ -33,10 +34,10 @@ const Login = () => {
               </div>
             </div>
             <h1 className="text-3xl font-bold text-foreground mb-4">
-              Sign in to GenAI Training
+              {siteContent.login.title}
             </h1>
             <p className="text-muted-foreground max-w-md mx-auto">
-              Access your personalized learning dashboard and continue your AI development journey
+              {siteContent.login.description}
             </p>
           </div>
 
@@ -45,35 +46,15 @@ const Login = () => {
 
           {/* Features */}
           <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-            <div className="text-center">
-              <div className="bg-primary/10 p-3 rounded-lg w-fit mx-auto mb-3">
-                <Code className="h-6 w-6 text-primary" />
+            {siteContent.login.features.map(({ title, description }) => (
+              <div key={title} className="text-center">
+                <div className="bg-primary/10 p-3 rounded-lg w-fit mx-auto mb-3">
+                  <Code className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="font-semibold text-foreground mb-2">{title}</h3>
+                <p className="text-sm text-muted-foreground">{description}</p>
               </div>
-              <h3 className="font-semibold text-foreground mb-2">Track Progress</h3>
-              <p className="text-sm text-muted-foreground">
-                Monitor your learning journey across all 20 modules
-              </p>
-            </div>
-            
-            <div className="text-center">
-              <div className="bg-primary/10 p-3 rounded-lg w-fit mx-auto mb-3">
-                <Code className="h-6 w-6 text-primary" />
-              </div>
-              <h3 className="font-semibold text-foreground mb-2">Personalized Learning</h3>
-              <p className="text-sm text-muted-foreground">
-                Get recommendations based on your skill level and progress
-              </p>
-            </div>
-            
-            <div className="text-center">
-              <div className="bg-primary/10 p-3 rounded-lg w-fit mx-auto mb-3">
-                <Code className="h-6 w-6 text-primary" />
-              </div>
-              <h3 className="font-semibold text-foreground mb-2">Certificates</h3>
-              <p className="text-sm text-muted-foreground">
-                Earn completion certificates for your achievements
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </div>

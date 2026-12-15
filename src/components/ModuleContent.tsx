@@ -1,108 +1,14 @@
 
-import { 
-  BookOpen, 
-  Zap, 
-  MessageSquare, 
-  Lightbulb, 
-  Shield, 
-  Github, 
-  Code, 
-  MousePointer, 
-  Wand2, 
-  Figma, 
-  FileText, 
-  Network, 
-  Wrench, 
-  Search, 
-  Bot, 
-  Workflow, 
-  Cpu, 
-  Bug, 
-  Trophy,
-  Clock,
-  Users,
-  Target
-} from "lucide-react";
+import { Clock, Target, Users } from "lucide-react";
+import { MarkdownBody } from "@/components/MarkdownBody";
+import { contentIcon } from "@/lib/content-icons";
+import type { LessonData, MarkdownDocument } from "@/lib/content-schema";
+import { courseModules, lessonTemplate } from "@/lib/curriculum";
 
-const moduleDetails = {
-  1: {
-    title: "Generative AI Fundamentals for Developers",
-    description: "Master transformers, diffusion models, and why they matter in everyday coding",
-    icon: BookOpen,
-    color: "from-blue-500 to-cyan-500",
-    difficulty: "Beginner",
-    duration: "2 hours",
-    prerequisites: "Basic programming knowledge",
-    objectives: [
-      "Understand the core concepts of transformers and attention mechanisms",
-      "Learn how diffusion models work and their applications",
-      "Identify use cases for generative AI in software development",
-      "Distinguish between different types of AI models and their strengths"
-    ],
-    content: [
-      {
-        section: "Introduction to Generative AI",
-        topics: ["What is Generative AI?", "History and Evolution", "Current State of the Field"]
-      },
-      {
-        section: "Transformer Architecture",
-        topics: ["Attention Mechanisms", "Self-Attention", "Multi-Head Attention", "Positional Encoding"]
-      },
-      {
-        section: "Diffusion Models",
-        topics: ["Forward and Reverse Process", "Noise Scheduling", "Training Process", "Applications"]
-      },
-      {
-        section: "Practical Applications",
-        topics: ["Code Generation", "Documentation Writing", "Code Review Assistance", "Bug Detection"]
-      }
-    ],
-    practicalExercises: [
-      "Set up and interact with a basic language model",
-      "Generate code snippets using AI",
-      "Compare outputs from different model architectures"
-    ]
-  },
-  2: {
-    title: "Predictive vs Generative AI in the SDLC",
-    description: "Learn to choose the right approach for coding, testing, docs, and DevOps",
-    icon: Zap,
-    color: "from-purple-500 to-pink-500",
-    difficulty: "Beginner",
-    duration: "1.5 hours",
-    prerequisites: "Module 1 completion",
-    objectives: [
-      "Understand the differences between predictive and generative AI",
-      "Learn when to use each approach in software development",
-      "Identify optimal use cases across the SDLC",
-      "Develop decision-making frameworks for AI tool selection"
-    ],
-    content: [
-      {
-        section: "Predictive AI Overview",
-        topics: ["Classification Tasks", "Regression Models", "Anomaly Detection", "Predictive Analytics"]
-      },
-      {
-        section: "Generative AI Overview",
-        topics: ["Content Creation", "Code Generation", "Natural Language Processing", "Creative Tasks"]
-      },
-      {
-        section: "SDLC Integration",
-        topics: ["Planning Phase", "Development Phase", "Testing Phase", "Deployment & Maintenance"]
-      },
-      {
-        section: "Decision Framework",
-        topics: ["Use Case Analysis", "Cost-Benefit Assessment", "Tool Selection Criteria", "Implementation Strategy"]
-      }
-    ],
-    practicalExercises: [
-      "Analyze a development workflow and identify AI opportunities",
-      "Create a decision matrix for AI tool selection",
-      "Design an AI-enhanced development pipeline"
-    ]
-  }
-  // Add more modules as needed - for brevity, showing structure for first 2 modules
-};
+const lessons = Object.values(import.meta.glob<MarkdownDocument<LessonData>>(
+  "../content/lessons/*.md",
+  { eager: true, import: "default" },
+));
 
 const getDifficultyColor = (difficulty: string) => {
   switch (difficulty) {
@@ -119,9 +25,10 @@ interface ModuleContentProps {
 }
 
 export const ModuleContent = ({ moduleId }: ModuleContentProps) => {
-  const module = moduleDetails[moduleId as keyof typeof moduleDetails];
+  const summary = courseModules.find(({ id }) => id === moduleId);
+  const lesson = lessons.find(({ data }) => data.id === moduleId);
 
-  if (!module) {
+  if (!summary || !lesson) {
     return (
       <div className="text-center py-12">
         <h1 className="text-2xl font-bold text-foreground mb-4">Module Not Found</h1>
@@ -130,7 +37,8 @@ export const ModuleContent = ({ moduleId }: ModuleContentProps) => {
     );
   }
 
-  const IconComponent = module.icon;
+  const module = { ...summary, ...lesson.data };
+  const IconComponent = contentIcon(module.icon);
 
   const sections = [
     { id: 'overview', title: 'Overview', category: 'GETTING STARTED' },
@@ -186,9 +94,9 @@ export const ModuleContent = ({ moduleId }: ModuleContentProps) => {
         {/* Header */}
         <div className="mb-8">
           <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4">
-            <span>DEVELOPMENT TEAM</span>
+            <span>{lessonTemplate.author.toUpperCase()}</span>
             <span>•</span>
-            <span>DECEMBER 2024</span>
+            <span>{lessonTemplate.date.toUpperCase()}</span>
             <span>•</span>
             <span>{module.duration.toUpperCase()} READ</span>
           </div>
@@ -247,11 +155,9 @@ export const ModuleContent = ({ moduleId }: ModuleContentProps) => {
           <h2 className="text-sm font-semibold text-foreground mb-4 tracking-wider">ABOUT THIS MODULE:</h2>
           <div className="bg-card border border-dashed border-border rounded-lg p-6">
             <div className="bg-muted/50 text-card-foreground px-3 py-1 rounded text-sm font-medium inline-block mb-4">
-              FOUNDATIONAL
+              {lessonTemplate.aboutLabel}
             </div>
-            <p className="text-muted-foreground">
-              We cover essential concepts that will help you understand and work effectively with generative AI in your development workflow.
-            </p>
+            <MarkdownBody html={lesson.html} className="text-muted-foreground" />
           </div>
         </section>
 
@@ -259,10 +165,10 @@ export const ModuleContent = ({ moduleId }: ModuleContentProps) => {
         <section id="objectives" className="mb-12">
           <div className="bg-card border border-dashed border-border rounded-lg p-6">
             <div className="bg-muted/50 text-card-foreground px-3 py-1 rounded text-sm font-medium inline-block mb-4">
-              PRACTICAL
+              {lessonTemplate.objectivesLabel}
             </div>
             <p className="text-muted-foreground mb-4">
-              Key learning outcomes for this module:
+              {lessonTemplate.objectivesDescription}
             </p>
             <ul className="space-y-3">
               {module.objectives.map((objective, index) => (
@@ -317,18 +223,12 @@ export const ModuleContent = ({ moduleId }: ModuleContentProps) => {
           <h2 className="text-2xl font-semibold text-card-foreground mb-6">Additional Resources</h2>
           <div className="bg-card border border-border rounded-lg p-6">
             <div className="grid gap-4">
-              <div>
-                <h4 className="font-medium text-card-foreground mb-2">Documentation</h4>
-                <p className="text-sm text-muted-foreground">Official documentation and guides for the tools covered in this module.</p>
-              </div>
-              <div>
-                <h4 className="font-medium text-card-foreground mb-2">Community</h4>
-                <p className="text-sm text-muted-foreground">Join discussions and get help from the community.</p>
-              </div>
-              <div>
-                <h4 className="font-medium text-card-foreground mb-2">Updates</h4>
-                <p className="text-sm text-muted-foreground">Stay updated with the latest developments and best practices.</p>
-              </div>
+              {lessonTemplate.resources.map(({ title, description }) => (
+                <div key={title}>
+                  <h4 className="font-medium text-card-foreground mb-2">{title}</h4>
+                  <p className="text-sm text-muted-foreground">{description}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -336,10 +236,10 @@ export const ModuleContent = ({ moduleId }: ModuleContentProps) => {
         {/* Action Buttons */}
         <div className="flex space-x-4">
           <button className="bg-primary text-primary-foreground px-8 py-3 rounded-lg hover:bg-primary/90 transition-colors font-semibold">
-            Start Module
+            {lessonTemplate.startLabel}
           </button>
           <button className="bg-muted text-muted-foreground px-8 py-3 rounded-lg hover:bg-muted/80 transition-colors border border-border font-semibold">
-            Download Materials
+            {lessonTemplate.downloadLabel}
           </button>
         </div>
       </main>
