@@ -6,16 +6,12 @@ labels:
   career: Career levels
   tracks: Technical tracks
   track: Technical track
-  expectation: Overall expectations
   courses: Gale Udemy courses
   optional: Optional
 levels:
   - id: ic1
     role: Software Engineer I
     focus: Software foundations
-    expectation: >-
-      Learns fundamentals while delivering clearly scoped work with guidance. Follows existing code and team
-      practices, uses documentation to work through simple blockers, and incorporates feedback.
     courseIds:
       - python-for-absolute-beginners-u
       - git-github-for-beginners-the-complete-hands-on-course
@@ -76,9 +72,6 @@ levels:
   - id: ic2
     role: Software Engineer II
     focus: Application development
-    expectation: >-
-      Independently delivers features and solutions with minimal guidance. Uses established design patterns,
-      plans milestones for well-defined work, and brings design decisions to the team for review.
     courseIds:
       - react-js-build-6-real-world-react-apps-from-scratch
       - sql-and-postgresql
@@ -140,9 +133,6 @@ levels:
   - id: ic3
     role: Senior Software Engineer
     focus: Systems engineering
-    expectation: >-
-      Leads design and delivery of complex features and projects. Explains design trade-offs, coordinates
-      contributors, and adjusts the delivery plan as dependencies and risks emerge.
     courseIds:
       - software-architecture-design-of-modern-large-scale-systems
       - cicd-testers
@@ -222,9 +212,6 @@ levels:
   - id: ic4
     role: Staff Engineer
     focus: Cross-team architecture
-    expectation: >-
-      Drives technical direction and solutions across teams. Aligns teams on shared architecture and engineering
-      practices, and addresses dependencies and risks that affect delivery across team boundaries.
     courseIds:
       - microservices-contract-testing-with-pact
       - site-reliability-engineering-mastering-slo-and-error-budget
@@ -293,9 +280,6 @@ levels:
   - id: ic5
     role: Senior Staff Engineer
     focus: Program architecture
-    expectation: >-
-      Defines long-term technical strategy across the program or account. Sets direction for critical platforms,
-      sequences modernization and investment across teams, and connects technical choices to program outcomes.
     skills:
       - id: platform-architecture
         title: Platform architecture
@@ -332,9 +316,6 @@ levels:
   - id: ic6
     role: Principal Engineer
     focus: Enterprise strategy
-    expectation: >-
-      Defines long-term technical strategy across the organization or major business lines. Sets a multi-year
-      architecture direction, shapes investment priorities, and establishes engineering standards across organizations.
     skills:
       - id: enterprise-architecture
         title: Enterprise architecture
@@ -546,3 +527,5 @@ tracks:
           - deploy-ai-smarter-llm-scalability-ml-ops-cost-efficiency
           - finops-for-genai
 ---
+
+For full details on this career level, visit the [ESI SharePoint site](https://essentialsoftcom.sharepoint.com/).

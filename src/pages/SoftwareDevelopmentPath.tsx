@@ -1,7 +1,7 @@
 import { useEffect, type CSSProperties } from "react";
 import { useSearchParams } from "react-router-dom";
 import { BookOpen, ExternalLink, GitBranch, Route } from "lucide-react";
-import { CareerLevelExpectations } from "@/components/CareerGuide";
+import { MarkdownBody } from "@/components/MarkdownBody";
 import { Navigation } from "@/components/Navigation";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -12,17 +12,17 @@ import type { ContentData, CourseGroup, MarkdownDocument } from "@/lib/content-s
 import { cn } from "@/lib/utils";
 import "./SoftwareDevelopmentPath.css";
 
-const { data: roadmap } = roadmapDocument as MarkdownDocument<ContentData<"software-development-path.md">>;
+const { data: roadmap, html: careerGuideDetails } = roadmapDocument as MarkdownDocument<ContentData<"software-development-path.md">>;
 const { data: { courses: galeUdemyCourses } } = coursesDocument as MarkdownDocument<ContentData<"gale-udemy-courses.md">>;
 const { levels: developmentLevels, tracks } = roadmap;
 type TrackId = keyof typeof tracks;
 
-function TopicDetails({ id, context, title, topics, overview, courseGroups }: {
+function TopicDetails({ id, context, title, topics, descriptionHtml, courseGroups }: {
   id: string;
   context: string;
   title: string;
   topics?: string[];
-  overview?: { levelId: string; summary?: string };
+  descriptionHtml?: string;
   courseGroups: CourseGroup[];
 }) {
   const visibleCourseGroups = courseGroups.filter(({ courseIds }) => courseIds.length > 0);
@@ -43,8 +43,8 @@ function TopicDetails({ id, context, title, topics, overview, courseGroups }: {
         )}
       </div>
 
-      {overview && (
-        <CareerLevelExpectations id={`${id}-expectation`} title={roadmap.labels.expectation} {...overview} />
+      {descriptionHtml && (
+        <MarkdownBody html={descriptionHtml} className="mt-4 border-t pt-4 text-sm leading-relaxed text-muted-foreground [&_a]:underline-offset-4" />
       )}
 
       {visibleCourseGroups.length > 0 && (
@@ -151,7 +151,7 @@ function CareerDiagram({ levelId, skillId, onSelect }: {
         context={`${activeLevel.id.toUpperCase()} · ${activeLevel.role}`}
         title={activeSkill?.title ?? activeLevel.focus}
         topics={activeSkill?.topics}
-        overview={activeSkill ? undefined : { levelId: activeLevel.id, summary: activeLevel.expectation }}
+        descriptionHtml={activeSkill ? undefined : careerGuideDetails}
         courseGroups={[{ courseIds: activeSkill?.courseIds ?? activeLevel.courseIds }]}
       />
     </>

@@ -19,10 +19,6 @@ const track = z.object({
   topics: textList,
   courseGroups: z.array(courseGroup.extend({ title: text })),
 });
-const careerGuideSection = z.object({
-  title: text,
-  items: z.array(z.object({ title: text, byLevel: z.record(text, textList.min(1)) })).min(1),
-});
 
 export const lessonSchema = z.object({
   id,
@@ -156,7 +152,6 @@ export const contentSchemas = {
       career: text,
       tracks: text,
       track: text,
-      expectation: text,
       courses: text,
       optional: text,
     }),
@@ -164,7 +159,6 @@ export const contentSchemas = {
       id: text,
       role: text,
       focus: text,
-      expectation: text.optional(),
       courseIds: courseIds.default([]),
       skills: z.array(z.object({ id: text, title: text, topics: textList, courseIds: courseIds.default([]) })),
     })).min(1),
@@ -178,9 +172,6 @@ export const contentSchemas = {
   }),
   "gale-udemy-courses.md": z.object({
     courses: z.record(courseId, z.object({ title: text, duration: text, focus: text })),
-  }),
-  "esi-career-guide.md": z.object({
-    career: z.array(careerGuideSection),
   }),
 };
 
