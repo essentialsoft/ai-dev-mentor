@@ -155,6 +155,7 @@ export const contentSchemas = {
       courses: text,
       optional: text,
     }),
+    courseAccess: action.extend({ intro: text }),
     levels: z.array(z.object({
       id: text,
       role: text,
@@ -170,7 +171,7 @@ export const contentSchemas = {
       "applied-ai": track,
     }),
   }),
-  "gale-udemy-courses.md": z.object({
+  "udemy-courses.md": z.object({
     courses: z.record(courseId, z.object({ title: text, duration: text, focus: text })),
   }),
 };

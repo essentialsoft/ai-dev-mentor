@@ -5,16 +5,16 @@ import { MarkdownBody } from "@/components/MarkdownBody";
 import { Navigation } from "@/components/Navigation";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import coursesDocument from "@/content/gale-udemy-courses.md";
 import roadmapDocument from "@/content/software-development-path.md";
+import coursesDocument from "@/content/udemy-courses.md";
 import { contentIcon } from "@/lib/content-icons";
 import type { ContentData, CourseGroup, MarkdownDocument } from "@/lib/content-schema";
 import { cn } from "@/lib/utils";
 import "./SoftwareDevelopmentPath.css";
 
 const { data: roadmap, html: careerGuideDetails } = roadmapDocument as MarkdownDocument<ContentData<"software-development-path.md">>;
-const { data: { courses: galeUdemyCourses } } = coursesDocument as MarkdownDocument<ContentData<"gale-udemy-courses.md">>;
-const { levels: developmentLevels, tracks } = roadmap;
+const { data: { courses: udemyCourses } } = coursesDocument as MarkdownDocument<ContentData<"udemy-courses.md">>;
+const { courseAccess, levels: developmentLevels, tracks } = roadmap;
 type TrackId = keyof typeof tracks;
 
 function TopicDetails({ id, context, title, topics, descriptionHtml, courseGroups }: {
@@ -49,22 +49,34 @@ function TopicDetails({ id, context, title, topics, descriptionHtml, courseGroup
 
       {visibleCourseGroups.length > 0 && (
         <section aria-labelledby={`${id}-courses`} className="mt-4 border-t pt-4">
-          <h3 id={`${id}-courses`} className="flex items-center gap-2 text-sm font-semibold">
-            <BookOpen aria-hidden="true" className="size-4 text-primary" />
-            {roadmap.labels.courses}
-          </h3>
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <h3 id={`${id}-courses`} className="flex items-center gap-2 text-sm font-semibold">
+              <BookOpen aria-hidden="true" className="size-4 text-primary" />
+              {roadmap.labels.courses}
+            </h3>
+            <p className="text-sm text-muted-foreground">
+              {courseAccess.intro}{" "}
+              <a
+                href={courseAccess.href}
+                aria-label={courseAccess.ariaLabel}
+                className="rounded-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                {courseAccess.label}
+              </a>.
+            </p>
+          </div>
           <div className="mt-3 space-y-5">
             {visibleCourseGroups.map(({ title: groupTitle, courseIds }) => (
               <div key={groupTitle ?? courseIds[0]} className="space-y-2">
                 {groupTitle && <h4 className="text-sm font-semibold">{groupTitle}</h4>}
                 <ul aria-label={groupTitle} className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-3">
                   {courseIds.map((courseId) => {
-                    const course = galeUdemyCourses[courseId];
+                    const course = udemyCourses[courseId];
                     return (
                       <li key={courseId} className="min-w-0 space-y-2 rounded-lg border bg-muted/30 p-3">
                         <p className="text-xs font-medium text-muted-foreground">{course.duration}</p>
                         <a
-                          href={`https://gale.udemy.com/course/${courseId}/`}
+                          href={`https://www.udemy.com/course/${courseId}/`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="relative block rounded-sm pr-5 text-sm font-semibold leading-snug text-primary underline underline-offset-4 hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"

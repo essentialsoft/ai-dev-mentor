@@ -6,8 +6,12 @@ labels:
   career: Career levels
   tracks: Technical tracks
   track: Technical track
-  courses: Gale Udemy courses
+  courses: Udemy courses
   optional: Optional
+courseAccess:
+  intro: For Udemy access instructions, see
+  label: Training Resources
+  href: https://academy.essential-soft.ai/training-resources
 levels:
   - id: ic1
     role: Software Engineer I
@@ -20,11 +24,14 @@ levels:
       - id: programming
         title: Programming basics
         topics:
+          - Basic syntax in Python, Java, and JavaScript
           - Control flow and functions
           - Types and collections
           - Debugging and error handling
         courseIds:
           - python-for-absolute-beginners-u
+          - java-for-complete-beginners
+          - javascript-basics-for-beginners
           - complete-python-bootcamp
           - codewithharry-python
       - id: git
@@ -354,7 +361,7 @@ tracks:
     title: Foundations
     icon: Code2
     topics:
-      - Programming and debugging
+      - Programming and debugging in Python, Java, and JavaScript
       - Git and code review
       - HTTP and data basics
       - Unit testing
@@ -362,6 +369,8 @@ tracks:
       - title: Programming and version control
         courseIds:
           - python-for-absolute-beginners-u
+          - java-for-complete-beginners
+          - javascript-basics-for-beginners
           - complete-python-bootcamp
           - codewithharry-python
           - git-github-for-beginners-the-complete-hands-on-course

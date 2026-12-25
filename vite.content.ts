@@ -62,9 +62,9 @@ export function markdownContent(): Plugin {
       if (!schema) return;
 
       const document = readDocument(file, source, schema);
-      if (file === "software-development-path.md" || file === "gale-udemy-courses.md") {
+      if (file === "software-development-path.md" || file === "udemy-courses.md") {
         const roadmap = loadFile("software-development-path.md").data;
-        const courses = loadFile("gale-udemy-courses.md").data.courses;
+        const courses = loadFile("udemy-courses.md").data.courses;
         const references = [
           ...roadmap.levels.flatMap((level) => [level, ...level.skills]),
           ...Object.values(roadmap.tracks).flatMap((track) => track.courseGroups),
@@ -72,7 +72,7 @@ export function markdownContent(): Plugin {
         const missing = references.flatMap(({ courseIds }) => courseIds)
           .filter((id) => !Object.prototype.hasOwnProperty.call(courses, id));
         if (missing.length) {
-          this.error(`Unknown Gale Udemy course IDs in software-development-path.md: ${[...new Set(missing)].join(", ")}`);
+          this.error(`Unknown Udemy course IDs in software-development-path.md: ${[...new Set(missing)].join(", ")}`);
         }
       }
 

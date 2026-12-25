@@ -60,9 +60,9 @@ The Markdown files in [src/content](src/content) define the site's editorial con
 | Homepage and About page | [home.md](src/content/home.md), [about.md](src/content/about.md) |
 | Training modules and individual lesson pages | [curriculum.md](src/content/curriculum.md), [lessons](src/content/lessons) |
 | Knowledge map and training resources | [learning-path.md](src/content/learning-path.md), [training-resources.md](src/content/training-resources.md) |
-| Career levels, skills, technical tracks, and course recommendations | [software-development-path.md](src/content/software-development-path.md), [gale-udemy-courses.md](src/content/gale-udemy-courses.md) |
+| Career levels, skills, technical tracks, and course recommendations | [software-development-path.md](src/content/software-development-path.md), [udemy-courses.md](src/content/udemy-courses.md) |
 
-To add a course recommendation, use its Gale Udemy URL slug as the key in `gale-udemy-courses.md`, then add that key to the relevant `courseIds` lists in the career levels and technical tracks. Leave `courseIds` out of a level or skill to hide its course section.
+To add a course recommendation, use its Udemy URL slug as the key in `udemy-courses.md`, then add that key to the relevant `courseIds` lists in the career levels and technical tracks. Leave `courseIds` out of a level or skill to hide its course section.
 
 Edit the Markdown below the front matter in `software-development-path.md` to update the SharePoint sentence on career level overviews.
 

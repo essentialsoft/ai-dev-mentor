@@ -249,6 +249,14 @@ courses:
     title: ISTQB Advanced Test Automation Engineer - 2026
     duration: 9.5 hours
     focus: Study how to design and maintain an advanced test automation approach.
+  java-for-complete-beginners:
+    title: Java for Complete Beginners
+    duration: 6 hours 15 minutes
+    focus: Write small Java programs with conditions, loops, arrays, and methods, then practice creating classes.
+  javascript-basics-for-beginners:
+    title: JavaScript Basics for Beginners
+    duration: 6 hours 38 minutes
+    focus: Practice JavaScript control flow, functions, arrays, and objects with short coding exercises.
   langchain:
     title: "LangChain & LangGraph AI Engineer: Agents, Agentic RAG & MCP"
     duration: 20 hours 38 minutes
