@@ -539,6 +539,7 @@ tracks:
       - Git and code review
       - HTTP and data basics
       - Unit testing
+      - Reviewing and testing AI-assisted code changes
     courseGroups:
       - title: Programming and version control
         courseIds:
@@ -552,15 +553,21 @@ tracks:
           - git-and-github-bootcamp
       - title: Web and data basics
         courseIds:
+          - web-design-html-css-js
           - api-and-web-service-introduction
+          - postman-crash-course-for-beginners-learn-rest-api-testing
           - internet-and-web-development-fundamentals
           - relational-database-design
+          - sql-for-beginners-course
       - title: Debugging and unit testing
         courseIds:
           - python-debugging-with-visual-studio-code
           - python-unit-testing-fundamentals
           - unit-testing-and-tdd-in-python
           - python-automation-pytest
+      - title: AI-assisted coding and review
+        courseIds:
+          - github-copilot
   frontend:
     title: Frontend
     icon: AppWindow
@@ -583,15 +590,18 @@ tracks:
           - introduction-to-web-accessibility-wcag21
       - title: TypeScript, React, and API integration
         courseIds:
+          - javascript-basics-for-beginners
           - understanding-typescript
           - react-crash-course-from-zero-to-hero
           - react-js-build-6-real-world-react-apps-from-scratch
           - react-hook-form-the-complete-guide-with-react-js
+          - full-stack-react-bootcamp-with-net-api
       - title: Component and browser testing
         courseIds:
           - react-testing-unit-testing-react-and-e2e-testing
           - react-testing-library-and-jest
           - playwright-tutorials-automation-testing
+          - playwright-python-automation-testing-pytest
   backend:
     title: Backend
     icon: Server
@@ -608,13 +618,14 @@ tracks:
       - system-design
     topics:
       - API design and error handling
-      - SQL and schema migrations
+      - SQL, schema changes, and data migration
       - Graph data and search indexes
       - Validation and authorization
       - Service integration testing
     courseGroups:
       - title: API design and implementation
         courseIds:
+          - api-and-web-service-introduction
           - rest-api
           - fastapi-guide
           - nodejs-the-complete-guide
@@ -624,6 +635,7 @@ tracks:
           - sql-for-beginners-course
           - sql-and-postgresql
           - liquibase
+          - complete-guide-to-data-migration
           - database-engines-crash-course
       - title: Graph data and search
         courseIds:
@@ -632,6 +644,7 @@ tracks:
       - title: Service contracts and testing
         courseIds:
           - openapi-specification-swagger-tools-zero-to-master
+          - unit-testing-and-tdd-in-python
           - spring-boot-unit-testing
           - postman-crash-course-for-beginners-learn-rest-api-testing
           - postman-api-automation-testing-with-javascript
@@ -641,10 +654,12 @@ tracks:
     icon: Layers3
     moduleIds:
       - web-development
+      - typescript
       - react
       - graphql
       - fastapi
       - nodejs
+      - database
       - system-design
       - aws-certified-solutions-architect
       - aws-devops-certificate
@@ -654,13 +669,19 @@ tracks:
     topics:
       - System design across UI, API, and data
       - End-to-end software verification
-      - CI/CD and infrastructure as code
+      - CI/CD, infrastructure as code, and internal developer platforms
+      - Cloud migration and workload costs
       - Monitoring and recovery
     courseGroups:
-      - title: Application and system design
+      - title: Connecting the UI, API, and database
         courseIds:
           - the-complete-web-development-bootcamp
           - full-stack-react-bootcamp-with-net-api
+          - understanding-typescript
+          - sql-and-postgresql
+          - learn-cursor-ai
+      - title: System design
+        courseIds:
           - software-architecture-design-of-modern-large-scale-systems
           - rocking-system-design
           - the-complete-cloud-computing-software-architecture-patterns
@@ -668,6 +689,8 @@ tracks:
           - architecting-software-modeling-viewpoints-c4
       - title: Test strategy and automation
         courseIds:
+          - react-testing-unit-testing-react-and-e2e-testing
+          - microservices-contract-testing-with-pact
           - playwright-tutorials-automation-testing
           - playwright-python-automation-testing-pytest
           - istqb-advanced-test-automation
@@ -683,6 +706,16 @@ tracks:
           - aws-cdk-for-professionals
           - aws-certified-solutions-architect-associate-saa-c03
           - aws-ecs-fargate
+          - migration-to-aws
+      - title: Developer platforms and GitOps
+        courseIds:
+          - introduction-to-platform-engineering
+          - from-devops-to-platform-engineering-master-backstage-idps
+      - title: Cloud workload costs
+        courseIds:
+          - finops-certified-practitioner-complete-training-for-success
+          - ultimate-aws-finops-cloud-cost-management-masterclass
+          - complete-azure-finops-masterclass-ultimate-cost-savings
       - title: Observability and reliability
         courseIds:
           - opentelemetry-foundations
@@ -706,12 +739,14 @@ tracks:
       - aws-ai-practitioner
       - genai-in-aws
       - introduction-to-llm-engineering
+      - database
       - rag
       - mcp
       - agentic-ai-course
       - aws-certified-genai-pro
     topics:
       - Model APIs and RAG with citations
+      - Integrating model responses into web applications
       - MCP tools and reusable Agent Skills
       - Software tests and model evaluations
       - Data protection and human review
@@ -736,6 +771,11 @@ tracks:
           - generative-ai-architectures-with-llm-prompt-rag-vector-db
           - langchain
           - graph-databases-neo4j-rdf-knowledge-graphs-graphrag
+      - title: AI application projects in Python and React
+        courseIds:
+          - codewithharry-python
+          - react-js-build-6-real-world-react-apps-from-scratch
+          - react-crash-course-from-zero-to-hero
       - title: Evaluation
         courseIds:
           - evaluation-for-llm-applications
@@ -748,11 +788,14 @@ tracks:
           - ai-governance-the-fundamentals-of-ai-governance
           - nist-ai-risk-management-framework-rmf-masterclass
           - ai-governance-risk-compliance
+          - ai-governance-and-compliance
+          - ai-governance-professional-aigp
       - title: Production operations and cost
         courseIds:
           - generative-and-agentic-ai-in-production
           - deploy-ai-smarter-llm-scalability-ml-ops-cost-efficiency
           - finops-for-genai
+          - grafana-prometheus-loki-alloy-tempo
 ---
 
 For full details on this career level, visit the [ESI SharePoint site](https://essentialsoftcom.sharepoint.com/).
