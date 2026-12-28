@@ -62,17 +62,24 @@ export function markdownContent(): Plugin {
       if (!schema) return;
 
       const document = readDocument(file, source, schema);
-      if (file === "software-development-path.md" || file === "udemy-courses.md") {
+      if (file === "software-development-path.md" || file === "udemy-courses.md" || file === "esi-modules.md") {
         const roadmap = loadFile("software-development-path.md").data;
         const courses = loadFile("udemy-courses.md").data.courses;
+        const modules = loadFile("esi-modules.md").data.modules;
+        const tracks = Object.values(roadmap.tracks);
         const references = [
-          ...roadmap.levels.flatMap((level) => [level, ...level.skills]),
-          ...Object.values(roadmap.tracks).flatMap((track) => track.courseGroups),
+          ...roadmap.levels,
+          ...tracks.flatMap((track) => track.courseGroups),
         ];
         const missing = references.flatMap(({ courseIds }) => courseIds)
           .filter((id) => !Object.prototype.hasOwnProperty.call(courses, id));
         if (missing.length) {
           this.error(`Unknown Udemy course IDs in software-development-path.md: ${[...new Set(missing)].join(", ")}`);
+        }
+        const missingModules = [...roadmap.levels, ...tracks].flatMap(({ moduleIds }) => moduleIds)
+          .filter((id) => !Object.prototype.hasOwnProperty.call(modules, id));
+        if (missingModules.length) {
+          this.error(`Unknown ESI module IDs in software-development-path.md: ${[...new Set(missingModules)].join(", ")}`);
         }
       }
 

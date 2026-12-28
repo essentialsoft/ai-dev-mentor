@@ -1,10 +1,12 @@
 import { useEffect, type CSSProperties } from "react";
 import { useSearchParams } from "react-router-dom";
-import { BookOpen, ExternalLink, GitBranch, Route } from "lucide-react";
+import { ExternalLink, GitBranch, GraduationCap, Route } from "lucide-react";
 import { MarkdownBody } from "@/components/MarkdownBody";
 import { Navigation } from "@/components/Navigation";
+import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import esiModulesDocument from "@/content/esi-modules.md";
 import roadmapDocument from "@/content/software-development-path.md";
 import coursesDocument from "@/content/udemy-courses.md";
 import { contentIcon } from "@/lib/content-icons";
@@ -14,18 +16,59 @@ import "./SoftwareDevelopmentPath.css";
 
 const { data: roadmap, html: careerGuideDetails } = roadmapDocument as MarkdownDocument<ContentData<"software-development-path.md">>;
 const { data: { courses: udemyCourses } } = coursesDocument as MarkdownDocument<ContentData<"udemy-courses.md">>;
+const { data: { sourceBaseUrl, modules: esiModules } } = esiModulesDocument as MarkdownDocument<ContentData<"esi-modules.md">>;
 const { courseAccess, levels: developmentLevels, tracks } = roadmap;
 type TrackId = keyof typeof tracks;
 
-function TopicDetails({ id, context, title, topics, descriptionHtml, courseGroups }: {
+function ResourceCard({ title, description, href, details, isEsiModule = false }: {
+  title: string;
+  description: string;
+  href: string;
+  details?: string;
+  isEsiModule?: boolean;
+}) {
+  return (
+    <li className="min-w-0 space-y-2 rounded-lg border bg-muted/30 p-3">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <Badge variant={isEsiModule ? "secondary" : "outline"}>
+          {isEsiModule ? roadmap.labels.esiModule : roadmap.labels.inReview}
+        </Badge>
+        {details && <p className="text-xs font-medium text-muted-foreground">{details}</p>}
+      </div>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="relative block rounded-sm pr-5 text-sm font-semibold leading-snug text-primary underline underline-offset-4 hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+      >
+        {title}
+        <ExternalLink aria-hidden="true" className="absolute right-0 top-0.5 size-3.5" />
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+      <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
+    </li>
+  );
+}
+
+function TopicDetails({ id, context, title, topics, careerGuide, descriptionHtml, moduleIds, courseGroups }: {
   id: string;
   context: string;
   title: string;
   topics?: string[];
+  careerGuide?: Pick<typeof developmentLevels[number], "summary" | "requiredCertification">;
   descriptionHtml?: string;
+  moduleIds: string[];
   courseGroups: CourseGroup[];
 }) {
-  const visibleCourseGroups = courseGroups.filter(({ courseIds }) => courseIds.length > 0);
+  const trainingGroups = [
+    {
+      title: undefined,
+      moduleIds,
+      courseIds: courseGroups.flatMap(({ title, courseIds }) => title ? [] : courseIds),
+    },
+    ...courseGroups.filter(({ title }) => title).map((group) => ({ ...group, moduleIds: [] })),
+  ].filter(({ moduleIds, courseIds }) => moduleIds.length > 0 || courseIds.length > 0);
+  const hasUdemyCourses = trainingGroups.some(({ courseIds }) => courseIds.length > 0);
 
   return (
     <Card id={id} className="mt-3 border-primary/20 p-4 sm:p-5">
@@ -43,50 +86,67 @@ function TopicDetails({ id, context, title, topics, descriptionHtml, courseGroup
         )}
       </div>
 
+      {careerGuide && (
+        <div className="mt-4 space-y-2 text-sm">
+          <p>{careerGuide.summary}</p>
+          <dl className="flex flex-wrap items-baseline gap-x-2">
+            <dt className="font-semibold">{roadmap.labels.requiredCertification}</dt>
+            <dd>{careerGuide.requiredCertification}</dd>
+          </dl>
+        </div>
+      )}
+
       {descriptionHtml && (
         <MarkdownBody html={descriptionHtml} className="mt-4 border-t pt-4 text-sm leading-relaxed text-muted-foreground [&_a]:underline-offset-4" />
       )}
 
-      {visibleCourseGroups.length > 0 && (
-        <section aria-labelledby={`${id}-courses`} className="mt-4 border-t pt-4">
+      {trainingGroups.length > 0 && (
+        <section aria-labelledby={`${id}-training`} className="mt-4 border-t pt-4">
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-            <h3 id={`${id}-courses`} className="flex items-center gap-2 text-sm font-semibold">
-              <BookOpen aria-hidden="true" className="size-4 text-primary" />
-              {roadmap.labels.courses}
+            <h3 id={`${id}-training`} className="flex items-center gap-2 text-sm font-semibold">
+              <GraduationCap aria-hidden="true" className="size-4 text-primary" />
+              {roadmap.labels.training}
             </h3>
-            <p className="text-sm text-muted-foreground">
-              {courseAccess.intro}{" "}
-              <a
-                href={courseAccess.href}
-                aria-label={courseAccess.ariaLabel}
-                className="rounded-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-              >
-                {courseAccess.label}
-              </a>.
-            </p>
+            {hasUdemyCourses && (
+              <p className="text-sm text-muted-foreground">
+                {courseAccess.intro}{" "}
+                <a
+                  href={courseAccess.href}
+                  aria-label={courseAccess.ariaLabel}
+                  className="rounded-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                >
+                  {courseAccess.label}
+                </a>.
+              </p>
+            )}
           </div>
           <div className="mt-3 space-y-5">
-            {visibleCourseGroups.map(({ title: groupTitle, courseIds }) => (
-              <div key={groupTitle ?? courseIds[0]} className="space-y-2">
+            {trainingGroups.map(({ title: groupTitle, moduleIds: groupModuleIds, courseIds }) => (
+              <div key={groupTitle ? `topic-${groupTitle}` : "training"} className="space-y-2">
                 {groupTitle && <h4 className="text-sm font-semibold">{groupTitle}</h4>}
                 <ul aria-label={groupTitle} className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-3">
+                  {groupModuleIds.map((moduleId) => {
+                    const trainingModule = esiModules[moduleId];
+                    return (
+                      <ResourceCard
+                        key={moduleId}
+                        title={trainingModule.title}
+                        description={trainingModule.description}
+                        isEsiModule
+                        href={`${sourceBaseUrl}/${moduleId}.md`}
+                      />
+                    );
+                  })}
                   {courseIds.map((courseId) => {
                     const course = udemyCourses[courseId];
                     return (
-                      <li key={courseId} className="min-w-0 space-y-2 rounded-lg border bg-muted/30 p-3">
-                        <p className="text-xs font-medium text-muted-foreground">{course.duration}</p>
-                        <a
-                          href={`https://www.udemy.com/course/${courseId}/`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="relative block rounded-sm pr-5 text-sm font-semibold leading-snug text-primary underline underline-offset-4 hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                        >
-                          {course.title}
-                          <ExternalLink aria-hidden="true" className="absolute right-0 top-0.5 size-3.5" />
-                          <span className="sr-only"> (opens in a new tab)</span>
-                        </a>
-                        <p className="text-sm leading-relaxed text-muted-foreground">{course.focus}</p>
-                      </li>
+                      <ResourceCard
+                        key={courseId}
+                        title={course.title}
+                        description={course.focus}
+                        details={`${roadmap.labels.courseProvider} · ${course.duration}`}
+                        href={`https://www.udemy.com/course/${courseId}/`}
+                      />
                     );
                   })}
                 </ul>
@@ -106,6 +166,7 @@ function CareerDiagram({ levelId, skillId, onSelect }: {
 }) {
   const activeLevel = developmentLevels.find(({ id }) => id === levelId?.toLowerCase()) ?? developmentLevels[0];
   const activeSkill = activeLevel.skills.find(({ id }) => id === skillId);
+  const training = activeSkill ?? activeLevel;
 
   return (
     <>
@@ -162,8 +223,10 @@ function CareerDiagram({ levelId, skillId, onSelect }: {
         context={`${activeLevel.id.toUpperCase()} · ${activeLevel.role}`}
         title={activeSkill?.title ?? activeLevel.focus}
         topics={activeSkill?.topics}
+        careerGuide={activeSkill ? undefined : activeLevel}
         descriptionHtml={activeSkill ? undefined : careerGuideDetails}
-        courseGroups={[{ courseIds: activeSkill?.courseIds ?? activeLevel.courseIds }]}
+        moduleIds={training.moduleIds}
+        courseGroups={[{ courseIds: training.courseIds }]}
       />
     </>
   );
@@ -217,6 +280,7 @@ function TechnicalDiagram({ trackId, onSelect }: { trackId: string | null; onSel
         context={roadmap.labels.track}
         title={activeTrack.title}
         topics={activeTrack.topics}
+        moduleIds={activeTrack.moduleIds}
         courseGroups={activeTrack.courseGroups}
       />
     </>

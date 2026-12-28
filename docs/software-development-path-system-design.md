@@ -22,38 +22,47 @@ Browsing and switching selections use the bundled data. The external sites host 
 
 ## Career levels and training sources
 
-The **ESI SE Career Guide 09.17.26.xlsx** workbook is the source of the six individual contributor (IC) levels and their role titles. The page reads those levels from the roadmap Markdown, where editors associate each level with skills and training recommendations. The Markdown body supplies the SharePoint guidance shown on level overviews. [Career Guide workbook](ESI%20SE%20Career%20Guide%2009.17.26.xlsx) · [Roadmap Markdown](../src/content/software-development-path.md)
+The **ESI SE Career Guide 09.17.26.xlsx** workbook defines the individual contributor (IC) roles, their scope, and their required certifications. The page reads these from the roadmap Markdown. Editors use the six functional capabilities in `SE!B23:G28` to select practice topics covering code quality, design, delivery, production ownership, AI fluency, and communication at each level. The training catalogs supply recommendations for practicing those skills. [Career Guide workbook](ESI%20SE%20Career%20Guide%2009.17.26.xlsx) · [Roadmap Markdown](../src/content/software-development-path.md)
 
-Each career level button displays its IC number and the role title from the workbook’s `SE` sheet (cells `B2:G2`).
+Each level button displays its IC number and role title (`SE!B2:G2`). Selecting it shows the scope of the role (`B3:G3`) and its required certification (`B31:G31`) above the recommended resources. For example, the IC1 overview lists AWS Cloud Practitioner as the required credential. Its AWS AI Practitioner module is supplemental training.
 
-| IC level | Role title |
-| --- | --- |
-| IC1 | Software Engineer I |
-| IC2 | Software Engineer II |
-| IC3 | Senior Software Engineer |
-| IC4 | Staff Engineer |
-| IC5 | Senior Staff Engineer |
-| IC6 | Principal Engineer |
+| IC level | Role title | Scope | Required certification |
+| --- | --- | --- | --- |
+| IC1 | Software Engineer I | Delivers scoped work with guidance | AWS Cloud Practitioner by the end of the first year |
+| IC2 | Software Engineer II | Delivers features independently | AWS Cloud Practitioner |
+| IC3 | Senior Software Engineer | Leads design and delivery of complex projects | AWS AI Practitioner |
+| IC4 | Staff Engineer | Drives technical direction across teams | Any AWS Associate certification |
+| IC5 | Senior Staff Engineer | Sets long-term strategy for a program or account | Any AWS Associate certification |
+| IC6 | Principal Engineer | Sets long-term strategy across an organization or major business lines | Any AWS Specialty certification |
 
 The page presents two sets of training recommendations under the shared heading **ESI-recommended training**. The badge on each card identifies which set it belongs to.
 
 | Recommendation set | Source and mapping | What the learner sees |
 | --- | --- | --- |
-| **ESI-recommended modules** | These match ESI’s training modules. The roadmap uses `moduleIds` to assign them to career levels and technical tracks. Each ID is the filename stem of a module in the [ESI training content repository](https://github.com/essentialsoft/ai-training-content/tree/main/content). | A filled **ESI module** badge, the module title, and its description. The title opens the module’s Markdown file on GitHub. |
-| **Newly recommended Udemy courses** | These are additional course recommendations from [Udemy](https://udemy.com/). The roadmap uses `courseIds` to assign them to levels, individual skills, and course groups within tracks. Each ID is a Udemy course URL slug. | An outlined **In review** badge, **Udemy ·** followed by the course duration, the course title, and its learning focus. The title opens the course on Udemy. |
+| **ESI-recommended modules** | These match ESI’s training modules. The roadmap assigns `moduleIds` to individual career skills and technical tracks. Each ID is the filename stem of a module in the [ESI training content repository](https://github.com/essentialsoft/ai-training-content/tree/main/content). | A filled **ESI module** badge, the module title, and its description. The title opens the module’s Markdown file on GitHub. |
+| **Newly recommended Udemy courses** | The roadmap assigns `courseIds` to individual career skills and named course groups within tracks. Each ID is the URL slug of a recommended course on [Udemy](https://udemy.com/). | An outlined **In review** badge, **Udemy ·** followed by the course duration, the course title, and its learning focus. The title opens the course on Udemy. |
 
 The local catalogs supply each card’s details. The page assigns the badge by catalog, so every Udemy recommendation currently displays **In review**. [ESI module catalog](../src/content/esi-modules.md) · [Udemy course catalog](../src/content/udemy-courses.md) · [Resource card implementation](../src/pages/SoftwareDevelopmentPath.tsx)
 
 The Vite plugin parses YAML front matter, validates its structure with Zod, and renders the Markdown body with raw HTML disabled. It also resolves every recommendation ID against the appropriate local catalog. An unknown ID fails the build and identifies the missing reference. External destination availability is outside this check. [Content plugin](../vite.content.ts) · [Content schemas](../src/lib/content-schema.ts)
 
+### Catalog review on December 28, 2026
+
+The review covered all 110 local Udemy entries, including courses available for future assignments. Each course slug, title, duration, and study focus was checked against Udemy’s English listing. Durations use the total length shown under **Course content**. The update revised 100 durations, three titles, and three study descriptions. The **In review** badge identifies newly recommended courses throughout the roadmap. [Udemy catalog](../src/content/udemy-courses.md)
+
+All 29 ESI module titles and summaries were checked against their source files. A separate check of 49 embedded Udemy links found two issues that affect learners. The roadmap cards flag both.
+
+- The DevOps module’s first Udemy link covers DOP-C02. Its second link opens preparation for the AIF-C01 AI Practitioner exam. [ESI DevOps module](https://github.com/essentialsoft/ai-training-content/blob/main/content/aws-devops-certificate.md) · [Second Udemy destination](https://www.udemy.com/course/aif-c01-comprehensive-aws-certified-ai-practitioner-aif-c01-bootcamp/)
+- The GenAI in AWS module includes an AgentCore course that Udemy Business marks as retired. [ESI GenAI in AWS module](https://github.com/essentialsoft/ai-training-content/blob/main/content/genai-in-aws.md) · [Udemy Business listing](https://societegenerale.udemy.com/course/amazon-bedrock-agentcore/)
+
 ## Views and selection
 
-Both views use a shared detail panel. What it displays depends on the selection.
+Both views use a shared detail panel. At build time the content schema collects the recommendations from each IC level’s skills. If several skills reference the same resource, it appears on each relevant skill and just once on the level overview, in order of first appearance.
 
 | Selection | Detail panel |
 | --- | --- |
-| Career level | Role and focus, SharePoint guidance, and the level’s ESI modules and Udemy courses. |
-| Skill within a level | Skill title, study topics, and the Udemy courses assigned to that skill. |
+| Career level | Role, scope, required certification, SharePoint guidance, and every ESI module and Udemy course assigned to a skill in that level. |
+| Skill within a level | Skill title, study topics, and the ESI modules and Udemy courses assigned to that skill. |
 | Technical track | Track title and topics, ESI modules, and Udemy courses grouped by subject. |
 
 Empty recommendation groups are hidden. Udemy access instructions appear when the selection includes a Udemy course. On wide screens the career view shows skills for every level. On smaller screens it shows the active level’s skills. Both diagrams use buttons with a pressed state, and the detail panel announces selection changes to assistive technology. [View components](../src/pages/SoftwareDevelopmentPath.tsx) · [Responsive diagram styles](../src/pages/SoftwareDevelopmentPath.css)

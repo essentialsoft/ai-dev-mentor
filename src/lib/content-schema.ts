@@ -9,14 +9,34 @@ const card = z.object({ title: text, description: text });
 const iconCard = card.extend({ icon: text });
 const namedCard = z.object({ name: text, description: text });
 const action = z.object({ label: text, href: link, ariaLabel: text.optional() });
-const courseId = text.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use a lowercase course slug");
-const courseIds = z.array(courseId);
-const courseGroup = z.object({ title: text.optional(), courseIds });
+const slug = text.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use a lowercase slug with words separated by hyphens");
+const slugList = z.array(slug);
+const courseGroup = z.object({ title: text.optional(), courseIds: slugList });
+const careerLevel = z.object({
+  id: text,
+  role: text,
+  focus: text,
+  summary: text,
+  requiredCertification: text,
+  skills: z.array(z.object({
+    id: text,
+    title: text,
+    topics: textList,
+    moduleIds: slugList.default([]),
+    courseIds: slugList.default([]),
+  })),
+}).strict().transform((level) => ({
+  ...level,
+  moduleIds: [...new Set(level.skills.flatMap((skill) => skill.moduleIds))],
+  courseIds: [...new Set(level.skills.flatMap((skill) => skill.courseIds))],
+}));
+
 const track = z.object({
   title: text,
   icon: text,
   optional: z.boolean().optional(),
   topics: textList,
+  moduleIds: slugList.default([]),
   courseGroups: z.array(courseGroup.extend({ title: text })),
 });
 
@@ -150,19 +170,17 @@ export const contentSchemas = {
     pageTitle: text,
     labels: z.object({
       career: text,
+      requiredCertification: text,
       tracks: text,
       track: text,
-      courses: text,
+      training: text,
+      esiModule: text,
+      inReview: text,
+      courseProvider: text,
       optional: text,
     }),
     courseAccess: action.extend({ intro: text }),
-    levels: z.array(z.object({
-      id: text,
-      role: text,
-      focus: text,
-      courseIds: courseIds.default([]),
-      skills: z.array(z.object({ id: text, title: text, topics: textList, courseIds: courseIds.default([]) })),
-    })).min(1),
+    levels: z.array(careerLevel).min(1),
     tracks: z.object({
       foundations: track,
       frontend: track,
@@ -172,7 +190,11 @@ export const contentSchemas = {
     }),
   }),
   "udemy-courses.md": z.object({
-    courses: z.record(courseId, z.object({ title: text, duration: text, focus: text })),
+    courses: z.record(slug, z.object({ title: text, duration: text, focus: text })),
+  }),
+  "esi-modules.md": z.object({
+    sourceBaseUrl: link,
+    modules: z.record(slug, card),
   }),
 };
 

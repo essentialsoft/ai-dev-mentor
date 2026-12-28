@@ -61,8 +61,13 @@ The Markdown files in [src/content](src/content) define the site's editorial con
 | Training modules and individual lesson pages | [curriculum.md](src/content/curriculum.md), [lessons](src/content/lessons) |
 | Knowledge map and training resources | [learning-path.md](src/content/learning-path.md), [training-resources.md](src/content/training-resources.md) |
 | Career levels, skills, technical tracks, and course recommendations | [software-development-path.md](src/content/software-development-path.md), [udemy-courses.md](src/content/udemy-courses.md) |
+| ESI-recommended modules | [esi-modules.md](src/content/esi-modules.md), [software-development-path.md](src/content/software-development-path.md) |
 
-To add a course recommendation, use its Udemy URL slug as the key in `udemy-courses.md`, then add that key to the relevant `courseIds` lists in the career levels and technical tracks. Leave `courseIds` out of a level or skill to hide its course section.
+For career recommendations, assign each resource to the skills it teaches in `software-development-path.md`. Use `moduleIds` for ESI modules (the source filename without `.md` in `esi-modules.md`) and `courseIds` for Udemy courses (the URL slug in `udemy-courses.md`). Selecting an IC title shows every resource assigned to its skills, once per provider. Selecting a skill shows its own recommendations. Omit either list when the skill has no matching resource from that provider.
+
+Technical tracks have their own `moduleIds` and named `courseGroups` containing Udemy `courseIds`.
+
+When updating an IC level, check its role and summary against rows 2–3, its skill topics against rows 23–28, and its required certification against row 31 of the `SE` worksheet. Course and module assignments are editorial recommendations. [ESI Software Engineer Career Guide](docs/ESI%20SE%20Career%20Guide%2009.17.26.xlsx)
 
 Edit the Markdown below the front matter in `software-development-path.md` to update the SharePoint sentence on career level overviews.
 
