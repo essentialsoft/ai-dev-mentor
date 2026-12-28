@@ -347,7 +347,7 @@ courses:
     focus: Write and run Python unit tests with unittest and pytest.
   react-crash-course-from-zero-to-hero:
     title: "React Crash Course: From Zero to Hero"
-    duration: 49 hours 34 minutes
+    duration: 52 hours 40 minutes
     focus: Focus on React components, state, forms, and the lessons on connecting to APIs.
   react-hook-form-the-complete-guide-with-react-js:
     title: "React Hook Form: The Complete Guide with React (2026)"
