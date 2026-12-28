@@ -110,9 +110,9 @@ function CareerDiagram({ levelId, skillId, onSelect }: {
   return (
     <>
       <div className="roadmap-surface rounded-xl border p-3 sm:p-5 lg:p-6" style={{ "--career-level-count": developmentLevels.length } as CSSProperties}>
-        <ol aria-label={roadmap.labels.career} className="career-levels grid grid-cols-[repeat(var(--career-level-count),minmax(0,1fr))] gap-1.5 sm:gap-3 lg:gap-4">
+        <ol aria-label={roadmap.labels.career} className="career-levels grid grid-cols-2 gap-1.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-[repeat(var(--career-level-count),minmax(0,1fr))] lg:gap-4">
           {developmentLevels.map((level) => (
-            <li key={level.id} data-active={level.id === activeLevel.id}>
+            <li key={level.id}>
               <button
                 type="button"
                 aria-pressed={level.id === activeLevel.id && !activeSkill}
@@ -123,8 +123,7 @@ function CareerDiagram({ levelId, skillId, onSelect }: {
                 className="relative flex h-full min-h-11 w-full flex-col items-center justify-center gap-1 rounded-lg border bg-card px-1 py-2 text-center transition-colors hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 data-[current=true]:border-primary data-[current=true]:border-b-2 data-[current=true]:text-primary aria-pressed:bg-accent sm:px-2 lg:min-h-16"
               >
                 <span className="text-sm font-bold">{level.id.toUpperCase()}</span>
-                <span className="sr-only">{level.role}</span>
-                <span className="sr-only text-xs font-medium leading-tight text-foreground lg:not-sr-only">{level.focus}</span>
+                <span className="text-xs font-medium leading-tight text-foreground">{level.role}</span>
               </button>
             </li>
           ))}

@@ -60,13 +60,8 @@
 }
 
 @media (max-width: 1023px) {
-  .career-levels > li[data-active="true"]::after {
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    height: 0.75rem;
-    border-left: 1px solid var(--roadmap-line);
-    content: "";
+  .career-levels::before {
+    content: none;
   }
 
   .career-skill-list {
