@@ -38,7 +38,6 @@ levels:
           - python-for-absolute-beginners-u
           - java-for-complete-beginners
           - javascript-basics-for-beginners
-          - complete-python-bootcamp
           - codewithharry-python
       - id: git
         title: Git & code review
@@ -49,9 +48,7 @@ levels:
           - Pull requests and diffs
           - Applying reviewer feedback to make a change production-ready
         courseIds:
-          - git-github-for-beginners-the-complete-hands-on-course
           - basic-git-and-github
-          - git-and-github-bootcamp
       - id: unit-tests
         title: Unit testing
         moduleIds:
@@ -63,7 +60,6 @@ levels:
           - Following the team's testing and validation practices
         courseIds:
           - python-unit-testing-fundamentals
-          - unit-testing-and-tdd-in-python
           - python-automation-pytest
           - react-testing-unit-testing-react-and-e2e-testing
           - spring-boot-unit-testing
@@ -77,7 +73,6 @@ levels:
           - Relational data basics
         courseIds:
           - api-and-web-service-introduction
-          - internet-and-web-development-fundamentals
           - the-complete-web-development-bootcamp
       - id: ai-assisted-coding
         title: AI-assisted coding
@@ -97,16 +92,6 @@ levels:
           - github-copilot
           - learn-cursor-ai
           - claude-code-ai-crash-course-for-developers
-      - id: delivery-communication
-        title: Task delivery & communication
-        topics:
-          - Tracking scoped tasks against team deadlines
-          - Reading documentation and code to resolve blockers and asking for help when needed
-          - Documenting changes and sharing what new teammates need to get started
-          - Asking clarifying questions and sharing ideas in team discussions
-          - Updating the team on progress and communicating with stakeholders with guidance
-        courseIds:
-          - git-github-for-beginners-the-complete-hands-on-course
   - id: ic2
     role: Software Engineer II
     focus: Application development
@@ -174,7 +159,6 @@ levels:
           - Staging and release verification
         courseIds:
           - introduction-to-continuous-integration-and-continuous-delivery
-          - github-actions-the-complete-guide
       - id: ai-output-validation
         title: AI output validation
         moduleIds:
@@ -188,16 +172,6 @@ levels:
           - ai-code-review-evaluate-python-code-with-confidence
           - ai-assisted-legacy-code-review-and-modernization
           - agentic-coding-with-github-copilot-skills-agents-and-mcp
-      - id: feature-delivery
-        title: Feature delivery & teamwork
-        topics:
-          - Delivering a well-defined project independently within agreed guardrails
-          - Setting milestones, breaking work into tasks, and running a retrospective with light support
-          - Presenting designs and progress and proposing improvements in team discussions
-          - Mentoring junior engineers, maintaining team documentation, and presenting in technical forums
-          - Proactively updating stakeholders and tailoring the message to cross-functional partners
-        courseIds:
-          - agile-metrics-project-management
   - id: ic3
     role: Senior Software Engineer
     focus: Complex project design and delivery
@@ -228,9 +202,7 @@ levels:
           - Plan backward-compatible changes and phased backfills with the developers who depend on them
           - Agree on validation and rollback steps before releasing the change
         courseIds:
-          - liquibase
           - sql-and-postgresql
-          - fastapi-guide
       - id: test-strategy
         title: Code review and test strategy
         moduleIds:
@@ -255,7 +227,6 @@ levels:
         courseIds:
           - aws-cdk-for-professionals
           - aws-certified-solutions-architect-associate-saa-c03
-          - aws-ecs-fargate
       - id: observability
         title: Observability
         moduleIds:
@@ -264,7 +235,6 @@ levels:
           - Use structured logs, metrics, and traces to investigate failures in a service the team owns
           - Document alert thresholds and recovery steps so teammates can diagnose the next incident
         courseIds:
-          - opentelemetry-observability
           - opentelemetry-foundations
           - grafana-prometheus-loki-alloy-tempo
       - id: ai-integration
@@ -322,7 +292,6 @@ levels:
           - Agree on versioning and consumer contract tests with the teams that use an interface
         courseIds:
           - microservices-contract-testing-with-pact
-          - openapi-specification-swagger-tools-zero-to-master
           - rest-api
       - id: reliability
         title: Reliability engineering
@@ -347,7 +316,6 @@ levels:
           - Measure whether the changes improve developer efficiency, testing, or release reliability
         courseIds:
           - github-actions
-          - github-actions-the-complete-guide
       - id: architecture-tradeoffs
         title: Architecture trade-offs
         moduleIds:
@@ -418,17 +386,12 @@ levels:
           - Plan a migration across teams with clear owners, dependencies, and milestones
           - Anticipate failure modes and adjust dates as scope changes
           - Coordinate updates and use retrospectives to improve the next release
-        courseIds:
-          - migration-to-aws
       - id: cost-capacity
         title: Funding and aligning priorities
         topics:
           - Build a funding case that connects cost and capacity choices to customer outcomes
           - Seek agreement on a shared roadmap with engineering teams and senior stakeholders
           - Address objections and explain trade-offs to technical and external audiences
-        courseIds:
-          - business-cases
-          - finops-certified-practitioner-complete-training-for-success
       - id: program-measurement
         title: Program quality and reliability
         moduleIds:
@@ -474,15 +437,6 @@ levels:
           - Adapt industry practices to improve performance, cost, security, or extensibility
         courseIds:
           - enterprise-architecture-by-example
-      - id: technology-investment
-        title: Multi-year investment and delivery
-        topics:
-          - Secure resources for multi-year technology investments tied to company objectives
-          - Align milestones and responsibilities across organizations as scope changes
-          - Deliver measurable value in stages and address risks to long-term outcomes
-        courseIds:
-          - business-cases
-          - defining-a-digital-transformation-roadmap
       - id: engineering-governance
         title: Organization-wide quality and reliability
         moduleIds:
@@ -546,24 +500,19 @@ tracks:
           - python-for-absolute-beginners-u
           - java-for-complete-beginners
           - javascript-basics-for-beginners
-          - complete-python-bootcamp
           - codewithharry-python
-          - git-github-for-beginners-the-complete-hands-on-course
           - basic-git-and-github
-          - git-and-github-bootcamp
       - title: Web and data basics
         courseIds:
           - web-design-html-css-js
           - api-and-web-service-introduction
           - postman-crash-course-for-beginners-learn-rest-api-testing
-          - internet-and-web-development-fundamentals
           - relational-database-design
           - sql-for-beginners-course
       - title: Debugging and unit testing
         courseIds:
           - python-debugging-with-visual-studio-code
           - python-unit-testing-fundamentals
-          - unit-testing-and-tdd-in-python
           - python-automation-pytest
       - title: AI-assisted coding and review
         courseIds:
@@ -627,14 +576,12 @@ tracks:
         courseIds:
           - api-and-web-service-introduction
           - rest-api
-          - fastapi-guide
           - nodejs-the-complete-guide
       - title: Databases and migrations
         courseIds:
           - relational-database-design
           - sql-for-beginners-course
           - sql-and-postgresql
-          - liquibase
           - complete-guide-to-data-migration
           - database-engines-crash-course
       - title: Graph data and search
@@ -643,8 +590,6 @@ tracks:
           - elasticsearch-and-elastic-stack
       - title: Service contracts and testing
         courseIds:
-          - openapi-specification-swagger-tools-zero-to-master
-          - unit-testing-and-tdd-in-python
           - spring-boot-unit-testing
           - postman-crash-course-for-beginners-learn-rest-api-testing
           - postman-api-automation-testing-with-javascript
@@ -698,14 +643,12 @@ tracks:
       - title: CI/CD and release verification
         courseIds:
           - introduction-to-continuous-integration-and-continuous-delivery
-          - github-actions-the-complete-guide
           - github-actions
           - cicd-testers
       - title: AWS infrastructure and deployment
         courseIds:
           - aws-cdk-for-professionals
           - aws-certified-solutions-architect-associate-saa-c03
-          - aws-ecs-fargate
           - migration-to-aws
       - title: Developer platforms and GitOps
         courseIds:
@@ -719,7 +662,6 @@ tracks:
       - title: Observability and reliability
         courseIds:
           - opentelemetry-foundations
-          - opentelemetry-observability
           - grafana-prometheus-loki-alloy-tempo
           - sre-fundamentals-mastering-site-reliability-engineering
           - site-reliability-engineering-mastering-slo-and-error-budget
